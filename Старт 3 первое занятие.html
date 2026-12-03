@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Старт 3: первое занятие — к ИОП, ИОМ и ИУП</title>
+<style>
+  :root{
+    --navy:#1f3552; --navy-soft:#e8edf4; --ink:#25313e; --muted:#6b7685;
+    --card:#ffffff; --line:#d9dfe7;
+    --ok:#1d8a5c; --ok-soft:#e4f4ec;
+    --gold:#b07c1d; --gold-soft:#faf0dc;
+    --violet:#6b4fa0; --violet-soft:#efe9f7;
+    --warn:#c0482a; --warn-soft:#fbe9e2;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:#f4f6f9;line-height:1.45}
+  .wrap{max-width:760px;margin:0 auto;padding:14px 14px 48px}
+  header{padding:18px 2px 4px}
+  .eyebrow{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ok);font-weight:700}
+  h1{font-size:1.5rem;line-height:1.2;color:var(--navy);margin:.3rem 0 .2rem}
+  header .meta{color:var(--muted);font-size:.85rem;margin:0 0 .6rem}
+
+  .progbar{background:#dfe4ec;border-radius:999px;height:14px;margin:12px 0 4px;overflow:hidden}
+  .progbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ok),#2fa87c);transition:width .3s}
+  .proglab{font-size:.8rem;color:var(--muted);margin:0 0 12px}
+
+  .panel{display:none;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-top:14px}
+  .panel.active{display:block;animation:in .18s ease}
+  @keyframes in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){.panel.active{animation:none}}
+
+  h2{font-size:1.12rem;color:var(--navy);margin:.1rem 0 .4rem}
+  .stepnum{display:inline-block;background:var(--navy);color:#fff;border-radius:999px;font-size:.72rem;font-weight:700;padding:.15rem .6rem;margin-right:.4rem;vertical-align:middle}
+  p.lead{font-size:.95rem;color:var(--muted);margin:.2rem 0 1rem}
+
+  .block{border:1px solid var(--line);border-left-width:4px;border-radius:10px;padding:.65rem .8rem;margin:.7rem 0;font-size:.92rem}
+  .b-why{border-left-color:#15946b;background:var(--ok-soft)}
+  .b-do{border-left-color:var(--ok);background:var(--ok-soft)}
+  .b-know{border-left-color:var(--gold);background:var(--gold-soft)}
+  .b-ai{border-left-color:var(--violet);background:var(--violet-soft)}
+  .b-warn{border-left-color:var(--warn);background:var(--warn-soft)}
+  .b blockquote{margin:.3rem 0 0;padding-left:.6rem;border-left:2px solid var(--line);color:var(--muted);font-style:italic}
+  .b b:first-child{display:block;margin-bottom:.15rem;color:var(--navy)}
+
+  .field{border:1px solid var(--line);border-radius:10px;padding:.7rem .8rem;margin:.7rem 0;background:#fafbfc}
+  label{display:block;font-size:.85rem;font-weight:700;color:var(--navy);margin-bottom:.2rem}
+  .exp{font-size:.8rem;color:var(--muted);margin:.15rem 0 .4rem;line-height:1.4}
+  input[type=text],select{width:100%;padding:.5rem .6rem;border:1px solid var(--line);border-radius:8px;font:inherit;background:#fff;color:var(--ink)}
+  .err{display:none;font-size:.85rem;color:var(--warn);margin:.5rem 0 0}
+  .err.show{display:block}
+
+  .check{display:flex;gap:.5rem;align-items:flex-start;background:var(--ok-soft);border-radius:10px;padding:.6rem .75rem;margin:.8rem 0;font-size:.9rem}
+  .check input{margin-top:.15rem;width:18px;height:18px;flex:none}
+  .check span{flex:1}
+
+  .nav{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}
+  button{font:650 .95rem/1 system-ui,sans-serif;border:1px solid var(--navy);background:var(--navy);color:#fff;border-radius:10px;padding:.6rem 1.1rem;cursor:pointer}
+  button.ghost{background:#fff;color:var(--navy)}
+
+  .doc-list{margin:0;padding:0;list-style:none}
+  .doc-list li{display:flex;gap:.6rem;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.6rem .75rem;margin:.45rem 0;font-size:.92rem}
+  .doc-list .tick{color:var(--ok);font-weight:800;flex:none}
+  .printnote{font-size:.8rem;color:var(--muted);margin-top:.8rem}
+
+  footer{color:var(--muted);font-size:.8rem;margin-top:1.6rem;border-top:1px solid var(--line);padding-top:.6rem}
+  @media print{
+    body{background:#fff}
+    .wrap{max-width:100%;padding:0}
+    header,.progbar,.proglab,.nav,footer{display:none}
+    .panel{display:block !important;border:none;padding:.1rem 0;page-break-before:always}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="eyebrow">Школьнику · первое занятие · делаешь сам</div>
+    <h1>Старт 3: три шага до ИОП, ИОМ и ИУП</h1>
+    <p class="meta">Первое занятие · очно или дистант · ~30–40 минут · данные сохраняются только в этом браузере</p>
+  </header>
+
+  <div class="progbar"><i id="progFill"></i></div>
+  <p class="proglab" id="progLab">Шаг 0 из 3 · знакомство</p>
+
+  <section class="panel active" id="p0" data-step="0">
+    <h2><span class="stepnum">0</span> Ты здесь, ты главный</h2>
+    <p class="lead">Проверь, что у тебя есть: 30–40 минут и твой браузер. Всё, что напишешь, останется у тебя на устройстве.</p>
+    <div class="block b-why"><b>Что будет на занятии</b>За один раз ты пройдёшь три шага и подробно заполнишь три своих документа-черновика — по пунктам, с пояснениями, чтобы ты понимал, <b>что</b> пишешь и <b>зачем</b>.<br>· <b>ИОП</b> — образовательная программа: куда я хочу и почему<br>· <b>ИОМ</b> — маршрут: карта моего пути<br>· <b>ИУП</b> — учебный план: что делаю сейчас</div>
+    <div class="block b-warn"><b>Важно</b>Здесь нет неправильных ответов. Каждый пункт можно заполнить коротко — своими словами. Пустые важные поля не дадут перейти дальше: так ты точно оставишь себе подсказку, а не «пустое место».</div>
+    <div class="block b-do"><b>Действие</b>Запиши первую мысль, которая приходит в голову: что тебе нравится делать.</div>
+    <div class="field">
+      <label for="k0">Что мне нравится делать</label>
+      <div class="exp">Пояснение: это «топливо» всей твоей траектории. Интересы потом превратятся в пробы, предметы и цель.</div>
+      <input type="text" id="k0" placeholder="Например: собирать и разбирать гаджеты, рисовать, помогать людям, спорт…">
+      <div class="hint" style="font-size:.78rem;color:var(--muted);margin-top:.25rem">Не знаешь, что писать? Напиши «пока не знаю» — это тоже ответ.</div>
+    </div>
+    <div class="nav"><button data-goto="1" data-required="k0">Дальше →</button></div>
+  </section>
+
+  <section class="panel" id="p1" data-step="1">
+    <h2><span class="stepnum">1</span> ИОП — куда я хочу (моя образовательная программа)</h2>
+    <p class="lead">ИОП — это твоя стратегия: к чему ты идёшь. Заполни каждый пункт по отдельности. Это черновик — менять можно сколько угодно.</p>
+    <div class="block b-why"><b>Зачем это нужно</b>Цель превращает «попробовать всё» в «понятно, что выбирать». Каждый пункт ниже отвечает на свой вопрос; заполняй по порядку.</div>
+
+    <div class="field">
+      <label for="iop_goal">1. Моя цель на 1–2 года (куда я хочу прийти)</label>
+      <div class="exp">Пояснение: одна конкретная фраза. Формула-подсказка: «К … я хочу прийти к …». Пример: «К концу 9 класса хочу понять, какой профиль и какие экзамены мне подходят».</div>
+      <input type="text" id="iop_goal" placeholder="Например: к концу года понять свой профиль и выбрать предметы">
+    </div>
+
+    <div class="field">
+      <label for="iop_interest">2. Что мне интересно</label>
+      <div class="exp">Пояснение: это твои интересы сегодня. Они переносятся из шага 0 и дополняются. Интерес — не «навсегда», а то, что откликается сейчас.</div>
+      <input type="text" id="iop_interest" placeholder="Например: техника, компьютеры, дизайн, спорт, помощь другим…">
+    </div>
+
+    <div class="field">
+      <label for="iop_strong">3. Что у меня хорошо получается</label>
+      <div class="exp">Пояснение: сильная сторона — не «что легко», а что увлекает и получается. Примеры: логически думать, общаться, придумывать, доводить до конца.</div>
+      <input type="text" id="iop_strong" placeholder="Например: логически думать, разбираться в новом, общаться">
+    </div>
+
+    <div class="field">
+      <label for="iop_result">4. Как я пойму, что цель достигнута (образ результата)</label>
+      <div class="exp">Пояснение: себе «в конце» — как выглядит успех. Конкретно: «я выберу профиль и сдам пробник по профильному предмету» лучше, чем «стану умнее».</div>
+      <input type="text" id="iop_result" placeholder="Например: я выбрал профиль и могу объяснить, почему">
+    </div>
+
+    <div class="field">
+      <label for="iop_risk">5. Что может помешать и что с этим делать</label>
+      <div class="exp">Пояснение: помеха — это не «нельзя», а «про что заранее подумать». Запиши 1–2 помехи (страх, время, «все равно не получится») и один маленький ответ на них (кто поможет, какой первый шаг).</div>
+      <input type="text" id="iop_risk" placeholder="Например: боюсь ошибиться — напомню себе «черновик можно менять»">
+    </div>
+
+    <div class="block b-know"><b>Ты сделал ИОП-черновик</b>Цель, интересы, сильные стороны, образ результата и риски — это основа, на которую дальше опирается маршрут.</div>
+    <div class="check"><input type="checkbox" id="ok1"><span>Все пять пунктов ИОП записаны (можно коротко).</span></div>
+    <div class="nav"><button class="ghost" data-goto="0">← Назад</button><button data-goto="2" data-required="iop_goal" data-check="ok1">Дальше →</button></div>
+  </section>
+
+  <section class="panel" id="p2" data-step="2">
+    <h2><span class="stepnum">2</span> ИОМ — моя карта (маршрут)</h2>
+    <p class="lead">ИОМ — это твой путь по этапам и место на нём. Заполняй пункты по порядку.</p>
+    <div class="block b-know"><b>Четыре этапа маршрута</b><br>· Этап 1 — Старт: диагностика интересов (ты здесь)<br>· Этап 2 — Пробы: пробуешь профессии на деле<br>· Этап 3 — Экзамены и профиль: выбираешь предметы<br>· Этап 4 — Проект ИУП: оформляешь план на следующий год</div>
+
+    <div class="field">
+      <label for="iom_name">1. Моё имя (только имя)</label>
+      <div class="exp">Пояснение: фамилию можно не писать — маршрут про тебя, а не про документ.</div>
+      <input type="text" id="iom_name" placeholder="Имя">
+    </div>
+
+    <div class="field">
+      <label for="iom_klass">2. Мой класс</label>
+      <div class="exp">Пояснение: класс определяет, к чему готовиться дальше: к ОГЭ (9 класс) или к ЕГЭ (10–11). Это помогает выбрать верные шаги этапа 3.</div>
+      <select id="iom_klass">
+        <option value="">выбери</option>
+        <option>7</option><option>8</option><option>9</option><option>10</option><option>11</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="iom_int">3. Мои интересы (2–3)</label>
+      <div class="exp">Пояснение: то, что откликается. Запиши 2–3, а не все сразу — так карта не размывается.</div>
+      <input type="text" id="iom_int" placeholder="Например: роботы, рисование, музыка, спорт, книги…">
+    </div>
+
+    <div class="field">
+      <label for="iom_proby">4. Что хочу попробовать в этом году (пробы)</label>
+      <div class="exp">Пояснение: проба — это «побыть в профессии руками»: сходить на экскурсию, сделать мини-проект, попробовать кружок. «Не понравилось» — тоже результат.</div>
+      <input type="text" id="iom_proby" placeholder="Например: сходить на пробу инженера, попробовать кружок робототехники">
+    </div>
+
+    <div class="field">
+      <label for="iom_next">5. Мой следующий шаг сразу после занятия</label>
+      <div class="exp">Пояснение: самое маленькое действие, которое можно сделать уже сегодня: пройти диагностику, посмотреть одно видео, написать себе список. Маленький шаг — это и есть движение по маршруту.</div>
+      <input type="text" id="iom_next" placeholder="Например: пройти диагностику интересов на портале">
+    </div>
+
+    <div class="block b-know"><b>Ты сделал ИОМ-черновик</b>Карта теперь знает: кто ты, где ты на этапах, куда идти дальше.</div>
+    <div class="check"><input type="checkbox" id="ok2"><span>Записаны имя, класс, минимум 2 интереса, проба и следующий шаг.</span></div>
+    <div class="nav"><button class="ghost" data-goto="1">← Назад</button><button data-goto="3" data-required="iom_int" data-check="ok2">Дальше →</button></div>
+  </section>
+
+  <section class="panel" id="p3" data-step="3">
+    <h2><span class="stepnum">3</span> ИУП — мой план (учебный план)</h2>
+    <p class="lead">ИУП — это наполнение: что именно ты будешь делать сейчас, чтобы маршрут двигался. Пункты ниже — план на ближайшие недели.</p>
+    <div class="block b-why"><b>Зачем это нужно</b>Цель и карта — это «куда»; ИУП — это «чем» и «как». План превращает слова в действия.</div>
+
+    <div class="field">
+      <label for="iup_sub">1. Предметы или направления, на которые обращу внимание (2–3)</label>
+      <div class="exp">Пояснение: выбери предметы, которые ближе всего к твоей цели из ИОП. Пример: цель «инженер» → математика и информатика.</div>
+      <input type="text" id="iup_sub" placeholder="Например: математика, информатика, физика">
+    </div>
+
+    <div class="field">
+      <label for="iup_level">2. Уровень изучения</label>
+      <div class="exp">Пояснение: базовый — общая программа; углублённый — больше часов и сложных задач. Если не знаешь — честно выбери «пока не знаю»: для первого занятия это нормально.</div>
+      <select id="iup_level">
+        <option value="">выбери</option>
+        <option>пока не знаю</option>
+        <option>базовый</option>
+        <option>углублённый</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="iup_act">3. Одно действие на эту неделю</label>
+      <div class="exp">Пояснение: маленький шаг, который реально сделать: решить 1 пробник, посмотреть 1 видео о профессии, прочитать статью, поговорить с родителями о выборе.</div>
+      <input type="text" id="iup_act" placeholder="Например: решить один пробник и разобрать ошибки">
+    </div>
+
+    <div class="field">
+      <label for="iup_done">4. Признак готовности: как я пойму, что сделал</label>
+      <div class="exp">Пояснение: заранее договорись с собой: «готово, когда пробник решён и разобран». Тогда не будет вопроса «сделал или нет».</div>
+      <input type="text" id="iup_done" placeholder="Например: пробник решён, ошибки выписаны и понятны">
+    </div>
+
+    <div class="field">
+      <label for="iup_time">5. Сколько времени в неделю я могу выделить</label>
+      <div class="exp">Пояснение: честно — час, три или пять. План должен помещаться в реальное время: иначе он не выполнится, и это расстроит. Лучше меньше, но регулярно.</div>
+      <input type="text" id="iup_time" placeholder="Например: 2 часа в неделю">
+    </div>
+
+    <div class="block b-know"><b>Ты сделал ИУП-черновик</b>У тебя есть предметы, уровень, конкретное действие, признак готовности и реальное время. Это уже работающий план на неделю.</div>
+    <div class="check"><input type="checkbox" id="ok3"><span>Записаны предметы, уровень, действие, признак готовности и время.</span></div>
+    <div class="nav"><button class="ghost" data-goto="2">← Назад</button><button data-goto="4" data-required="iup_sub" data-check="ok3">Завершить →</button></div>
+  </section>
+
+  <section class="panel" id="p4" data-step="4">
+    <h2><span class="stepnum">✓</span> Твои три документа готовы</h2>
+    <p class="lead">Ниже — заполненные пункты. Ты можешь скачать их одним HTML-документом: он откроется в браузере и его удобно показать.</p>
+    <div class="block b-do"><b>ИОП — образовательная программа</b>Цель: <span id="out_goal">—</span> · Интересы: <span id="out_interest">—</span></div>
+    <div class="block b-do"><b>ИОМ — маршрут</b>Имя: <span id="out_name">—</span> · Класс: <span id="out_klass">—</span> · Следующий шаг: <span id="out_next">—</span></div>
+    <div class="block b-do"><b>ИУП — план</b>Предметы: <span id="out_sub">—</span> · Действие: <span id="out_act">—</span> · Готово, когда: <span id="out_done">—</span></div>
+    <div class="nav">
+      <button class="ghost" data-goto="3">← Назад</button>
+      <button onclick="exportHtml()">Собрать мои документы (.html)</button>
+      <button class="ghost" onclick="window.print()">Распечатать</button>
+    </div>
+    <p class="printnote">Кнопка «Собрать мои документы» скачает один HTML-файл со всеми пунктами и пояснениями — открой его, чтобы увидеть результат целиком.</p>
+  </section>
+
+  <footer>Старт 3 · первое занятие · твой черновик — данные хранятся только в этом браузере</footer>
+</div>
+
+<script>
+(function () {
+  var KEY = "start3_v1";
+  var fields = ["k0","iop_goal","iop_interest","iop_strong","iop_result","iop_risk",
+    "iom_name","iom_klass","iom_int","iom_proby","iom_next",
+    "iup_sub","iup_level","iup_act","iup_done","iup_time",
+    "ok1","ok2","ok3"];
+  function store(){ try { var o={}; fields.forEach(function(id){ var e=document.getElementById(id); if(e) o[id]=e.value; }); localStorage.setItem(KEY, JSON.stringify(o)); } catch(e){} }
+  function load(){ try { var o=JSON.parse(localStorage.getItem(KEY)||"null")||{}; fields.forEach(function(id){ var e=document.getElementById(id); if(e&&o[id]!=null) e.value=o[id]; }); } catch(e){} }
+  load();
+  document.addEventListener("input", store);
+
+  var panels = Array.prototype.slice.call(document.querySelectorAll(".panel"));
+  var cur = 0;
+  function valid(node){
+    var reqAttr = node.querySelector("[data-required]");
+    var req = reqAttr ? document.getElementById(reqAttr.getAttribute("data-required")) : null;
+    var checkAttr = node.querySelector("[data-check]");
+    var check = checkAttr ? document.getElementById(checkAttr.getAttribute("data-check")) : null;
+    if (req && !(req.value||"").trim()) {
+      var e = node.querySelector(".err");
+      if(!e){ e=document.createElement("p"); e.className="err"; node.appendChild(e); }
+      e.textContent = "Сначала заполни выделенный пункт — тогда шаг откроется.";
+      e.classList.add("show"); req.focus(); return false;
+    }
+    if (check && !check.checked) {
+      var e2 = node.querySelector(".err");
+      if(!e2){ e2=document.createElement("p"); e2.className="err"; node.appendChild(e2); }
+      e2.textContent = "Отметь галочку «готово» — это подтверждение, что шаг выполнен.";
+      e2.classList.add("show"); return false;
+    }
+    return true;
+  }
+  function render(){
+    panels.forEach(function(p,i){ p.classList.toggle("active", i===cur); });
+    var f = document.getElementById("progFill");
+    f.style.width = (cur/3*100)+"%";
+    document.getElementById("progLab").textContent = "Шаг " + cur + " из 3 · " + (["знакомство","ИОП (цель)","ИОМ (карта)","ИУП (план)"][cur]||"итог");
+    if (cur===4) fillSummary();
+    panels[cur].scrollIntoView({block:"start",behavior:"smooth"});
+    store();
+  }
+  function v(id){ var e=document.getElementById(id); return e ? (e.value||"").trim() : ""; }
+  function fillSummary(){
+    document.getElementById("out_goal").textContent = v("iop_goal") || "—";
+    document.getElementById("out_interest").textContent = v("iop_interest") || "—";
+    document.getElementById("out_name").textContent = v("iom_name") || "—";
+    document.getElementById("out_klass").textContent = v("iom_klass") || "—";
+    document.getElementById("out_next").textContent = v("iom_next") || "—";
+    document.getElementById("out_sub").textContent = v("iup_sub") || "—";
+    document.getElementById("out_act").textContent = v("iup_act") || "—";
+    document.getElementById("out_done").textContent = v("iup_done") || "—";
+  }
+  document.querySelectorAll("[data-goto]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var next = parseInt(b.getAttribute("data-goto"),10);
+      if (next>cur && !valid(panels[cur])) return;
+      cur = Math.max(0, Math.min(4, next));
+      render();
+    });
+  });
+  function esc(s){ return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+  function li(title, value, exp){
+    return "<li><b>"+esc(title)+":</b> "+(value?esc(value):"—")+"<br><span style='color:#6b7685;font-size:.85rem'>"+esc(exp)+"</span></li>";
+  }
+  window.exportHtml = function(){
+    var date = new Date().toLocaleDateString("ru-RU");
+    var doc = "<!DOCTYPE html><html lang='ru'><head><meta charset='utf-8'>" +
+      "<title>Мои первые три документа</title>" +
+      "<style>body{font-family:system-ui,Arial,sans-serif;color:#25313e;line-height:1.5;max-width:760px;margin:0 auto;padding:18px}h1{color:#1f3552;font-size:1.3rem}h2{color:#1f3552;font-size:1.05rem;margin-top:1.4rem;border-top:1px solid #d9dfe7;padding-top:.6rem}ol{padding-left:1.2rem}li{margin:.35rem 0}.foot{color:#6b7685;font-size:.8rem;margin-top:1.6rem}</style></head><body>" +
+      "<h1>Мои первые три документа</h1>" +
+      "<p>Имя: "+(esc(v("iom_name"))||"—")+" · Класс: "+(esc(v("iom_klass"))||"—")+"<br>Дата первого занятия: "+date+"</p>" +
+      "<h2>1. ИОП — образовательная программа (куда я хочу)</h2><ol>" +
+      li("1. Цель на 1–2 года", v("iop_goal"), "Формула: «К … я хочу прийти к …». Одна фраза-компас.") +
+      li("2. Что мне интересно", v("iop_interest"), "Интересы — «топливо» маршрута; из них вырастают пробы и предметы.") +
+      li("3. Что у меня хорошо получается", v("iop_strong"), "Сильная сторона — что увлекает и получается.") +
+      li("4. Образ результата", v("iop_result"), "Как я пойму, что цель достигнута: конкретный признак.") +
+      li("5. Что может помешать и что с этим делать", v("iop_risk"), "Заранее подумать о помехах и маленьких ответах.") +
+      "</ol>" +
+      "<h2>2. ИОМ — маршрут (моя карта)</h2><ol>" +
+      li("1. Имя", v("iom_name"), "Только имя; маршрут про тебя.") +
+      li("2. Класс", v("iom_klass"), "Определяет подготовку: ОГЭ или ЕГЭ.") +
+      li("3. Интересы", v("iom_int"), "2–3 направления, чтобы карта не размывалась.") +
+      li("4. Что хочу попробовать", v("iom_proby"), "Пробы — «побыть в профессии руками»; «не понравилось» тоже результат.") +
+      li("5. Следующий шаг", v("iom_next"), "Самое маленькое действие сразу после занятия.") +
+      "</ol>" +
+      "<h2>3. ИУП — учебный план (что делаю сейчас)</h2><ol>" +
+      li("1. Предметы/направления", v("iup_sub"), "Ближе всего к цели из ИОП.") +
+      li("2. Уровень изучения", v("iup_level"), "Базовый / углублённый / пока не знаю.") +
+      li("3. Одно действие на неделю", v("iup_act"), "Маленький шаг, реальный для недели.") +
+      li("4. Признак готовности", v("iup_done"), "Как пойму, что сделал.") +
+      li("5. Время в неделю", v("iup_time"), "Честный объём времени, чтобы план выполнялся.") +
+      "</ol>" +
+      "<p class='foot'>Черновик первого занятия · создано в «Старт 3». Данные хранятся только на этом устройстве.</p>" +
+      "</body></html>";
+    var blob = new Blob([doc], {type:"text/html;charset=utf-8"});
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "Старт 3 мои документы.html";
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 300);
+  };
+  panels.forEach(function(p){ if(!p.querySelector(".err")){ var e=document.createElement("p"); e.className="err"; p.appendChild(e);} });
+  render();
+})();
+</script>
+</body>
+</html>

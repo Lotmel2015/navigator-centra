@@ -444,7 +444,7 @@
   .docform input[type=text], .docform input[type=date], .docform select, .docform textarea {
     width: 100%; border: 1.5px solid #d5dce4; border-radius: 10px; padding: .6rem .75rem;
     font: 15px/1.4 system-ui, sans-serif; background: #f8fafb; color: var(--ink); transition: .15s; box-sizing: border-box; }
-  .docform textarea { resize: vertical; min-height: 3rem; }
+  .docform textarea { resize: vertical; min-height: 6rem; line-height: 1.5; overflow-y: hidden; }
   .docform input:focus, .docform select:focus, .docform textarea:focus { outline: none; border-color: var(--teal);
     box-shadow: 0 0 0 3px rgba(15,111,105,.14); background: #fff; }
   .doctbl { border-collapse: collapse; width: 100%; font-size: .86rem; margin: .5rem 0; }
@@ -484,6 +484,62 @@
   .doc-modal table { border-collapse: collapse; width: 100%; font-size: .85rem; margin: .7rem 0; }
   .doc-modal td, .doc-modal th { border: 1px solid var(--line); padding: .35rem .45rem; vertical-align: top; text-align: left; }
   .doc-modal th { background: var(--navy-soft); color: var(--navy); }
+
+  /* Вклад занятия в документы, подсветка полей и метрики */
+  .less-docs { margin: .7rem 0 .2rem; background: var(--navy-soft, #eef2f8); border: 1px solid var(--line);
+    border-left: 3px solid var(--teal, #1d8a5c); border-radius: 8px; padding: .55rem .75rem; font-size: .85rem; }
+  .less-docs .ld-cap { font-weight: 700; color: var(--navy); margin-right: .25rem; }
+  .ld-chip { display: inline-block; background: #fff; border: 1px solid var(--line); border-radius: 999px;
+    padding: .1rem .55rem; margin: .15rem .3rem .15rem 0; font-size: .8rem; }
+  .ld-chip b { color: var(--teal); }
+  .ld-btn { margin-top: .4rem; }
+  .field-flash { outline: 3px solid var(--gold, #d9a400) !important; outline-offset: 2px;
+    background: #fffbe8 !important; }
+  .metrics-card { background: var(--card, #fff); border: 1px solid var(--line); border-radius: 10px;
+    padding: .85rem 1rem; margin: .9rem 0; font-size: .9rem; }
+  .metrics-card h4 { margin: 0 0 .5rem; color: var(--navy); font-size: .98rem; }
+  .metric-row { display: grid; grid-template-columns: 54px 1fr 92px; gap: .5rem; align-items: center; margin: .28rem 0; }
+  .metric-row > span:first-child { font-weight: 700; color: var(--navy); font-size: .84rem; }
+  .metric-bar { height: 9px; background: #e6ebf2; border-radius: 999px; overflow: hidden; }
+  .metric-bar i { display: block; height: 100%; width: 0; background: var(--teal, #1d8a5c); border-radius: 999px; transition: width .35s; }
+  .metric-val { font-size: .78rem; color: var(--muted); text-align: right; white-space: nowrap; }
+  .metrics-line { font-size: .83rem; color: var(--muted); margin: .35rem 0 0; }
+  .metrics-line b { color: var(--navy); }
+  .metrics-goal { font-size: .78rem; color: var(--muted); border-top: 1px dashed var(--line); padding-top: .45rem; margin-top: .55rem; }
+  .mnext { background: #f6f9fc; border: 1px solid var(--line); border-radius: 8px; padding: .55rem .7rem; margin: .5rem 0; font-size: .85rem; }
+  .mcheck-cap { font-size: .78rem; color: var(--muted); margin: .3rem 0 .2rem; }
+  .mcheck { font-size: .82rem; margin: .12rem 0; color: var(--ink); }
+  .mcheck.ok { color: var(--teal, #1d8a5c); font-weight: 600; }
+  .mcheck.no { color: var(--muted); }
+  .msee { font-size: .8rem; color: var(--muted); margin: .5rem 0 0; }
+  .msee summary { cursor: pointer; color: var(--navy); }
+  .attn-row { border: 1px solid var(--line); border-radius: 8px; padding: .5rem .7rem; margin: .35rem 0; font-size: .86rem; display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; }
+  .attn-flag { background: #fff4e5; border: 1px solid #f2c98a; color: #7a5200; border-radius: 999px; padding: .05rem .5rem; font-size: .76rem; }
+  .ld-statuses { margin-top: .4rem; border-top: 1px dashed rgba(31,58,95,.14); padding-top: .35rem; }
+  .ld-st-row { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; padding: .15rem 0; font-size: .8rem; }
+  .ld-st-name { flex: 1 1 210px; color: var(--muted); }
+  .ld-st { border-radius: 999px; padding: .05rem .5rem; font-size: .76rem; border: 1px solid transparent; white-space: nowrap; }
+  .ld-st-empty { background: #f1f4f8; color: #6b7685; border-color: #dfe5ec; }
+  .ld-st-draft { background: #eef3fa; color: #1f3a5f; border-color: #c9d8ee; }
+  .ld-st-sent { background: #fff4e5; color: #7a5200; border-color: #f2c98a; }
+  .ld-st-ok { background: #e7f6ee; color: #137a4a; border-color: #b6e3c9; }
+  .ld-st-ret { background: #fdecec; color: #9b2c2c; border-color: #f3bcbc; }
+  .ld-st-cm { flex: 1 1 100%; font-size: .78rem; color: #9b2c2c; }
+  .ld-st-wait { font-size: .76rem; color: var(--muted); }
+  .ver-row { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; border-bottom: 1px solid var(--line); padding: .5rem 0; }
+  .ver-row b { min-width: 64px; color: var(--navy); }
+  .ver-row .ver-date { color: var(--muted); font-size: .82rem; flex: 1 1 130px; }
+  .diff-doc { margin: .8rem 0; }
+  .diff-doc h3 { margin: .2rem 0 .35rem; font-size: .96rem; color: var(--navy); }
+  .diff-item { font-size: .86rem; margin: .3rem 0; }
+  .diff-old { color: #9b2c2c; }
+  .diff-new { color: #137a4a; }
+  .ai-block { margin: .5rem 0; }
+  .ai-hint { font-size: .8rem; color: var(--muted); margin: .2rem 0 .4rem; }
+  .ai-list { margin: .3rem 0 0; padding-left: 1rem; font-size: .85rem; }
+  .ai-list li { margin: .18rem 0; }
+  .ai-list li.ok { color: #137a4a; }
+  .ai-list li.no { color: #9b2c2c; }
 
   /* Сворачиваемые блоки: понятия, отчёты, группы */
   .collapsible-body { display: none; }
@@ -1154,6 +1210,12 @@
       <button class="btn small ghost" onclick="viewDiagResult()">Мой профиль (результат диагностики)</button>
     </div>
     <div id="diag-summary" style="font-size:.85rem;color:var(--muted)"></div>
+    <div id="start3-card" style="background:var(--card);border:1px solid var(--line);border-left:4px solid var(--teal,#1d8a5c);border-radius:10px;padding:.8rem 1rem;margin:.9rem 0;font-size:.92rem">
+      <b>Первое занятие: «Старт 3»</b>
+      <span style="display:block;font-size:.82rem;color:var(--muted);margin:.2rem 0 .6rem">Пройди три шага и получи черновики ИОП, ИОМ и ИУП — сам, за 30–40 минут.</span>
+      <button class="btn small" id="start3-open-btn" onclick="openStart3()">Начать →</button>
+    </div>
+    <div id="doc-metrics" class="metrics-card" style="display:none"></div>
   </section>
 
 <section id="dash-tutor" class="tview active" data-view="panel">
@@ -1170,7 +1232,8 @@
         <button class="btn small ghost" onclick="showView('help'); thTab('th-methods', null)">Методики и техники</button>
       </div>
     </div>
-    <p style="font-size:.86rem;color:var(--muted);margin:.2rem 0 .8rem">Справка о ролях тьютора и пяти принципах — в разделе «В помощь тьютору» → «Методики и техники».</p>    <label>Ученик</label>
+    <p style="font-size:.86rem;color:var(--muted);margin:.2rem 0 .8rem">Справка о ролях тьютора и пяти принципах — в разделе «В помощь тьютору» → «Методики и техники».</p>    <div id="tutor-attention"></div>
+    <label>Ученик</label>
     <select id="tutor-student" onchange="renderTutorPanel()"></select>
     <div id="tutor-stages"></div>
 
@@ -1905,6 +1968,7 @@
 
     <div class="docs-tabs">
       <button class="active" onclick="showDoc('dreflex',this)">Входная рефлексия</button>
+      <button onclick="showDoc('diop',this)">ИОП (программа)</button>
       <button onclick="showDoc('diom',this)">Карта маршрута (ИОМ)</button>
       <button onclick="showDoc('diup',this)">Проект ИУП</button>
       <button onclick="showDoc('dproby',this)">Таблица проб</button>
@@ -1942,6 +2006,43 @@
         <span class="doc-status" id="st-reflex">Ещё не заполнено</span>
         <button class="btn small" onclick="viewDoc('reflex')">Открыть мой документ</button>
         <button class="btn small teal" onclick="downloadDoc('reflex')">Скачать .txt</button>
+      </div>
+    </div>
+
+    <!-- 1б. Индивидуальная образовательная программа (ИОП) -->
+    <div class="doc-item" id="diop" data-doc="iop">
+      <h3>Индивидуальная образовательная программа (ИОП)</h3>
+      <p class="doc-desc">Твоя программа: <b>зачем</b> ты учишься, <b>куда</b> хочешь прийти и <b>как</b> поймёшь, что получилось. Заполняется по шагам — на занятиях 3–5 и уточняется к 15-му. Это не отчёт для школы, а твой компас: черновик можно и нужно менять.</p>
+      <div class="docform">
+        <div class="doc-part">
+          <h4>Шаг 1. Цель программы</h4>
+          <p class="dp-hint">Одна-две фразы своими словами. Начни с глагола и добавь срок.</p>
+          <div><label>Цель на 1–2 года</label><textarea data-f="iop_cel" placeholder="К концу 9 класса выбрать профиль и предметы для ОГЭ, попробовать себя в инженерии"></textarea><span class="doc-tip"><b>Подсказка:</b> «выбрать», «подготовиться», «попробовать» + к какому сроку.</span></div>
+          <div><label>Зачем мне это</label><textarea data-f="iop_zachem" placeholder="Хочу учиться тому, что мне интересно, и не тратить силы на случайное"></textarea><span class="doc-tip">Что изменится в твоей жизни, когда цель будет достигнута.</span></div>
+        </div>
+        <div class="doc-part">
+          <h4>Шаг 2. Образ результата</h4>
+          <p class="dp-hint">Признаки, по которым ты сам(а) увидишь, что получилось.</p>
+          <div><label>Как пойму, что цель достигнута</label><textarea data-f="iop_obraz" placeholder="Выбрал профиль и объяснил выбор родителям; пробник по математике — не ниже 4"></textarea><span class="doc-tip">Что увижу, услышу или смогу сделать.</span></div>
+        </div>
+        <div class="doc-part">
+          <h4>Шаг 3. Ресурсы и помехи</h4>
+          <p class="dp-hint">Честно: что уже помогает и что может сбить с пути.</p>
+          <div class="row">
+            <div><label>Что помогает</label><textarea data-f="iop_resursy" placeholder="Кружок, тьютор, час в день, поддержка родителей"></textarea><span class="doc-tip">Люди, время и материалы, которые уже есть.</span></div>
+            <div><label>Что может помешать и что делаю</label><textarea data-f="iop_riski" placeholder="Боюсь ошибиться — договорюсь с тьютором проверять черновики раз в месяц"></textarea><span class="doc-tip">Помеха + твой ответ на неё. Одна строка на каждую.</span></div>
+          </div>
+        </div>
+        <div class="doc-part">
+          <h4>Шаг 4. Критерии успеха</h4>
+          <p class="dp-hint">Как ты будешь понимать, что идёшь правильно, — без «стараться лучше».</p>
+          <div><label>Мои критерии</label><textarea data-f="iop_krit" placeholder="Раз в месяц сверяю план с тьютором; в конце четверти отмечаю, что сделано"></textarea><span class="doc-tip">2–3 проверяемых критерия.</span></div>
+        </div>
+      </div>
+      <div class="doc-savebar">
+        <span class="doc-status" id="st-iop">Ещё не заполнено</span>
+        <button class="btn small" onclick="viewDoc('iop')">Открыть мой документ</button>
+        <button class="btn small teal" onclick="downloadDoc('iop')">Скачать .txt</button>
       </div>
     </div>
 
@@ -1986,25 +2087,27 @@
           </div>
           <div class="row">
             <div><label>Предполагаемый профиль (10 кл.)</label>
-              <select data-f="profil">
-                <option value="">пока не выбран</option>
-                <option>технологический</option><option>естественно-научный</option>
-                <option>гуманитарный</option><option>социально-экономический</option>
-                <option>универсальный</option><option>агротехнологический</option>
-              </select>
-              <span class="doc-tip">Куда примерно хочешь двигаться: техника, наука, гуманитарные науки, экономика…</span>
+              <input type="text" list="dl-profil" data-f="profil" placeholder="Выбери из списка или впиши свой">
+              <datalist id="dl-profil">
+                <option value="технологический"></option><option value="естественно-научный"></option>
+                <option value="гуманитарный"></option><option value="социально-экономический"></option>
+                <option value="универсальный"></option><option value="агротехнологический"></option>
+              </datalist>
+              <span class="doc-tip">Если твоего профиля нет в списке — впиши так, как он называется в школе.</span>
             </div>
             <div><label>Области интересов (2–3)</label><input type="text" data-f="oblasti" placeholder="инженерия, биология…"><span class="doc-tip">Что тебе по-настоящему интересно? Напиши 2–3 области.</span></div>
           </div>
           <div class="row">
             <div><label>Ожидаемая траектория после школы (9–11 кл.)</label>
-              <select data-f="traekt">
-                <option value="">выберите</option>
-                <option>профильный 10–11 класс с ИУП</option>
-                <option>колледж / СПО</option>
-                <option>ещё определяюсь</option>
-              </select>
-              <span class="doc-tip">Куда хочешь пойти после школы: в 10–11 класс или в колледж.</span>
+              <input type="text" list="dl-traekt" data-f="traekt" placeholder="Выбери из списка или впиши свой вариант">
+              <datalist id="dl-traekt">
+                <option value="профильный 10–11 класс с ИУП"></option>
+                <option value="колледж / СПО"></option>
+                <option value="ещё определяюсь"></option>
+                <option value="10 класс в другой школе"></option>
+                <option value="экстернат / семейное обучение"></option>
+              </datalist>
+              <span class="doc-tip">Если твоего варианта нет — впиши свой: другая школа, экстернат, переезд, работа и учёба.</span>
             </div>
             <div><label>Долгосрочная цель (2 года)</label><textarea data-f="cel_long" placeholder="Осознанно выбрать профиль, сдать экзамены по выбранным предметам, защитить ИУП…"></textarea><span class="doc-tip"><b>Зачем:</b> большая цель — твой компас на весь маршрут.</span></div>
           </div>
@@ -2087,13 +2190,13 @@
           <div class="row">
             <div><label>Ученик, класс, школа</label><input type="text" data-f="iup_fio" placeholder="Иванова Анна, 9«А», СОШ № 5"><span class="doc-tip">Твои фамилия, имя, класс и школа.</span></div>
             <div><label>Профиль (ФГОС СОО)</label>
-              <select data-f="iup_profil">
-                <option value="">выберите</option>
-                <option>технологический</option><option>естественно-научный</option>
-                <option>гуманитарный</option><option>социально-экономический</option>
-                <option>универсальный</option><option>агротехнологический</option>
-              </select>
-              <span class="doc-tip">Куда тянет: техника, наука, гуманитарные науки, экономика…</span>
+              <input type="text" list="dl-iuprofil" data-f="iup_profil" placeholder="Выбери из списка или впиши свой">
+              <datalist id="dl-iuprofil">
+                <option value="технологический"></option><option value="естественно-научный"></option>
+                <option value="гуманитарный"></option><option value="социально-экономический"></option>
+                <option value="универсальный"></option><option value="агротехнологический"></option>
+              </datalist>
+              <span class="doc-tip">Если профиля нет в списке — впиши название из локального акта школы.</span>
             </div>
           </div>
           <div class="row">
@@ -2412,6 +2515,76 @@
     <h2>Предметные тесты</h2>
     <p style="color:var(--muted);font-size:.85rem">Входные предметные диагностики по уровням: база / углубление / олимпиадка. Выбери предмет и уровень — ответы проверятся автоматически. Это помогает выбрать глубину изучения, а не «поставить оценку».</p>
     <div id="test-body"></div>
+  </div>
+</div>
+<div class="doc-modal" id="start3Modal" onclick="if(event.target===this)closeStart3()">
+  <div class="dm-panel" style="max-width:760px;max-height:92vh;overflow:auto;padding:18px 20px">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap">
+      <h2 style="margin:0">Старт 3: три шага до ИОП, ИОМ и ИУП</h2>
+      <button class="btn ghost small" onclick="closeStart3()">Позже ✕</button>
+    </div>
+    <p style="color:var(--muted);font-size:.85rem;margin:.4rem 0 .8rem">Первое занятие · ~30–40 минут · всё сохраняется у тебя в браузере. Делай сам: здесь нет неправильных ответов.</p>
+    <div style="background:#dfe4ec;border-radius:999px;height:12px;margin:.4rem 0;overflow:hidden"><div id="st3fill" style="height:100%;width:0;background:var(--teal,#1d8a5c);transition:width .3s"></div></div>
+    <div style="font-size:.8rem;color:var(--muted);margin-bottom:.8rem" id="st3lab">Шаг 0 из 3 · знакомство</div>
+
+    <div class="st3panel" id="st3p0" style="display:block">
+      <h3 style="color:var(--navy);margin:.2rem 0 .4rem">Ты здесь, ты главный</h3>
+      <p style="font-size:.9rem;color:var(--muted);margin:.2rem 0 .6rem">Проверь: у тебя есть 30–40 минут и этот портал. Всё, что напишешь, останется у тебя.</p>
+      <div class="stage-goal" style="font-size:.9rem"><b>Что будет.</b> Ты пройдёшь три шага и заполнишь три документа-черновика — по пунктам, с пояснениями: ИОП (куда хочу), ИОМ (моя карта), ИУП (мой план).</div>
+      <div class="warn-box" style="margin-top:.6rem"><b>Важно.</b> Неправильных ответов нет. Важные пустые поля не пустят дальше — так ты оставишь себе подсказку, а не пустоту.</div>
+      <div style="margin-top:.7rem"><label>Что мне нравится делать</label><input type="text" id="st3_k0" placeholder="Например: собирать гаджеты, рисовать, помогать людям…"></div>
+      <div style="margin-top:1rem"><button class="btn" onclick="st3Go(1)">Дальше →</button></div>
+    </div>
+
+    <div class="st3panel" id="st3p1" style="display:none">
+      <h3 style="color:var(--navy);margin:.2rem 0 .4rem">ИОП — куда я хочу</h3>
+      <p style="font-size:.9rem;color:var(--muted);margin:.2rem 0 .6rem">Образовательная программа: твоя цель. Заполни пункты по порядку, своими словами.</p>
+      <div style="margin-top:.5rem"><label>1. Цель на 1–2 года</label><input type="text" id="st3_goal" placeholder="Например: к концу 9 класса понять профиль и выбрать предметы"></div>
+      <div style="margin-top:.5rem"><label>2. Что мне интересно</label><input type="text" id="st3_interest" placeholder="Техника, компьютеры, дизайн…"></div>
+      <div style="margin-top:.5rem"><label>3. Что хорошо получается</label><input type="text" id="st3_strong" placeholder="Логика, общение, придумывать…"></div>
+      <div style="margin-top:.5rem"><label>4. Образ результата: как пойму, что цель достигнута</label><input type="text" id="st3_result" placeholder="Выбрал профиль и могу объяснить почему"></div>
+      <div style="margin-top:.5rem"><label>5. Что может помешать и что с этим делать</label><input type="text" id="st3_risk" placeholder="Боюсь ошибиться — напомню: черновик можно менять"></div>
+      <div class="check" style="margin-top:.7rem"><input type="checkbox" id="st3_ok1"><span>Все пять пунктов записаны (можно коротко).</span></div>
+      <div style="margin-top:1rem"><button class="btn ghost" onclick="st3Go(0)">← Назад</button><button class="btn" style="margin-left:.5rem" onclick="st3Go(2)">Дальше →</button></div>
+    </div>
+
+    <div class="st3panel" id="st3p2" style="display:none">
+      <h3 style="color:var(--navy);margin:.2rem 0 .4rem">ИОМ — моя карта</h3>
+      <p style="font-size:.9rem;color:var(--muted);margin:.2rem 0 .6rem">Маршрут: этапы и моё место на них. Ты сейчас на этапе 1 «Старт».</p>
+      <div class="stage-goal" style="font-size:.85rem"><b>Четыре этапа:</b> 1 Старт (ты здесь) · 2 Пробы · 3 Экзамены и профиль · 4 Проект ИУП.</div>
+      <div style="margin-top:.5rem"><label>1. Моё имя (можно только имя)</label><input type="text" id="st3_name" placeholder="Имя"></div>
+      <div style="margin-top:.5rem"><label>2. Мой класс</label><select id="st3_klass"><option value="">выбери</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option></select></div>
+      <div style="margin-top:.5rem"><label>3. Мои интересы (2–3)</label><input type="text" id="st3_int" placeholder="Роботы, рисование, спорт…"></div>
+      <div style="margin-top:.5rem"><label>4. Что хочу попробовать в этом году</label><input type="text" id="st3_proby" placeholder="Сходить на пробу инженера, кружок робототехники"></div>
+      <div style="margin-top:.5rem"><label>5. Следующий шаг сразу после занятия</label><input type="text" id="st3_next" placeholder="Пройти диагностику интересов"></div>
+      <div class="check" style="margin-top:.7rem"><input type="checkbox" id="st3_ok2"><span>Записаны имя, класс, минимум 2 интереса, проба, следующий шаг.</span></div>
+      <div style="margin-top:1rem"><button class="btn ghost" onclick="st3Go(1)">← Назад</button><button class="btn" style="margin-left:.5rem" onclick="st3Go(3)">Дальше →</button></div>
+    </div>
+
+    <div class="st3panel" id="st3p3" style="display:none">
+      <h3 style="color:var(--navy);margin:.2rem 0 .4rem">ИУП — мой план</h3>
+      <p style="font-size:.9rem;color:var(--muted);margin:.2rem 0 .6rem">Учебный план: что именно делаю сейчас, чтобы маршрут двигался.</p>
+      <div style="margin-top:.5rem"><label>1. Предметы / направления (2–3)</label><input type="text" id="st3_sub" placeholder="Математика, информатика, физика"></div>
+      <div style="margin-top:.5rem"><label>2. Уровень изучения</label><select id="st3_level"><option value="">выбери</option><option>пока не знаю</option><option>базовый</option><option>углублённый</option></select></div>
+      <div style="margin-top:.5rem"><label>3. Одно действие на неделю</label><input type="text" id="st3_act" placeholder="Решить один пробник и разобрать ошибки"></div>
+      <div style="margin-top:.5rem"><label>4. Признак готовности: как пойму, что сделал</label><input type="text" id="st3_done" placeholder="Пробник решён, ошибки выписаны"></div>
+      <div style="margin-top:.5rem"><label>5. Сколько времени в неделю могу выделить</label><input type="text" id="st3_time" placeholder="2 часа в неделю"></div>
+      <div class="check" style="margin-top:.7rem"><input type="checkbox" id="st3_ok3"><span>Записаны предметы, уровень, действие, признак готовности, время.</span></div>
+      <div style="margin-top:1rem"><button class="btn ghost" onclick="st3Go(2)">← Назад</button><button class="btn" style="margin-left:.5rem" onclick="st3Finish()">Завершить →</button></div>
+    </div>
+
+    <div class="st3panel" id="st3p4" style="display:none">
+      <h3 style="color:var(--navy);margin:.2rem 0 .4rem">Твои три документа готовы</h3>
+      <p style="font-size:.9rem;color:var(--muted);margin:.2rem 0 .6rem">Это черновики. Скачай их одним HTML-документом или распечатай.</p>
+      <div class="stage-goal" style="font-size:.88rem"><b>ИОП:</b> цель — <span id="st3out_goal">—</span><br><b>ИОМ:</b> имя — <span id="st3out_name">—</span>, следующий шаг — <span id="st3out_next">—</span><br><b>ИУП:</b> предметы — <span id="st3out_sub">—</span>, действие — <span id="st3out_act">—</span></div>
+      <div style="margin-top:1rem">
+        <button class="btn" onclick="st3Export()">Собрать мои документы (.html)</button>
+        <button class="btn ghost" style="margin-left:.5rem" onclick="window.print()">Распечатать</button>
+      </div>
+      <div style="margin-top:.6rem;font-size:.8rem;color:var(--muted)">Скачанный HTML откроется в браузере и покажет все пункты с пояснениями.</div>
+      <div class="warn-box" style="margin-top:.7rem;font-size:.85rem"><b>Уже в документах.</b> Эти ответы перенесены в ИОП, ИОМ и ИУП — дополняй их по шагам, повторно вводить не нужно.</div>
+      <div style="margin-top:.5rem"><button class="btn small ghost" onclick="st3OpenDocs()">Открыть мои документы →</button></div>
+    </div>
   </div>
 </div>
 <script>
@@ -2808,6 +2981,8 @@
     if (!users.length) {
       sel.innerHTML = "<option>У вас пока нет учеников. Скажите школьникам выбрать вас при регистрации.</option>";
       el("tutor-stages").innerHTML = "";
+      var ab = document.getElementById("tutor-attention");
+      if (ab) ab.innerHTML = "";
       return;
     }
     users.forEach(function (u) {
@@ -2844,7 +3019,11 @@
     }
 
     /* Быстрый доступ к документам ученика */
-    var docLinks = "<div style='margin:.5rem 0'><b style='font-size:.9rem;color:var(--navy)'>Документы ученика (заполненные им формы):</b>" +
+    var docLinks = "<div style='margin:.5rem 0'>" + metricsLineHtml(login) +
+      "<b style='font-size:.9rem;color:var(--navy)'>Документы ученика (заполненные им формы):</b>" +
+      "<button class='btn small ghost' style='margin:.2rem' onclick='viewDoc(\"iop\",\"" + login + "\")'>ИОП</button>" +
+      "<button class='btn small ghost' style='margin:.2rem' onclick='openVersions(\"" + login + "\")'>Версии и сравнение</button>" +
+      "<button class='btn small ghost' style='margin:.2rem' onclick='openReviews(\"" + login + "\")'>Сверки</button>" +
       "<button class='btn small ghost' style='margin:.2rem' onclick='viewDoc(\"iom\",\"" + login + "\")'>Карта маршрута</button>" +
       "<button class='btn small ghost' style='margin:.2rem' onclick='openProto(\"" + login + "\")'>Протокол двойной диагностики</button>" +
       "<button class='btn small ghost' style='margin:.2rem' onclick='openSubjectTest()'>Предметные тесты</button>" +
@@ -2873,6 +3052,7 @@
         "</div>";
     });
     el("tutor-stages").innerHTML = scrBox + diagTutorBox(login) + protoStatusLine(login) + subjTestStatusLine(login) + tnoteBar + docLinks + box;
+    renderTutorAttention();
   };
 
   window.saveTNote = function (v) {
@@ -3174,6 +3354,23 @@
     renderControls();
     renderSession();
     prefillDocs();
+    setTimeout(function () {
+      try {
+        var s = getSession();
+        if (s && s.role === "shkolnik") {
+          try { localStorage.setItem("iop_seen_" + s.login, String(Date.now())); } catch (e) {}
+          if (localStorage.getItem(ST3.DONE) && !localStorage.getItem("start3_imported")) {
+            try { applyStart3ToDocs(); localStorage.setItem("start3_imported", "1"); } catch (e) {}
+          }
+          st3SyncCard();
+          renderMetrics();
+          refreshBlockRows();
+          if (!localStorage.getItem(ST3.DONE)) openStart3();
+        } else {
+          refreshBlockRows();
+        }
+      } catch (e) {}
+    }, 800);
   }
 
   /* Пометить материалы тьютора (методички и источники) как видимые только тьютору.
@@ -3201,9 +3398,10 @@
   }
 
   /* ===== Заполняемые документы курса: движок ===== */
-  var DOCS = ["reflex","iom","iup","proby","nabl","plan","stress","mate","semya","pamyatka"];
+  var DOCS = ["reflex","iop","iom","iup","proby","nabl","plan","stress","mate","semya","pamyatka"];
   var DOC_TITLES = {
     reflex: "Лист входной рефлексии «Что я хочу понять о себе»",
+    iop: "Индивидуальная образовательная программа (ИОП)",
     iom: "Индивидуальный образовательный маршрут (ИОМ)",
     iup: "Проект индивидуального учебного плана (ИУП) для 10 класса",
     proby: "Таблица сравнения проб",
@@ -3265,6 +3463,49 @@
       iup_svyaz: diagAreas ? "Из ИОМ: интересы — " + diagAreas : ""
     }, sess.login);
   }
+
+  /* Перенос «Старт-3» в документы: только в пустые поля, без перезаписи */
+  function st3Stored(key) {
+    try { var o = JSON.parse(localStorage.getItem("start3_v1") || "{}"); return String(o[key] || "").trim(); } catch (e) { return ""; }
+  }
+  function applyStart3ToDocs() {
+    var sess = getSession();
+    if (!sess || sess.role !== "shkolnik") return {};
+    var map = [
+      ["iop", "iop_cel", "st3_goal"],
+      ["iop", "iop_obraz", "st3_result"],
+      ["iop", "iop_riski", "st3_risk"],
+      ["iom", "diagn_interesy", "st3_interest"],
+      ["iom", "oblasti", "st3_int"],
+      ["iom", "diagn_sila", "st3_strong"],
+      ["iup", "iup_predmety", "st3_sub"]
+    ];
+    var touched = {};
+    map.forEach(function (m) {
+      var v = st3Stored(m[2]);
+      if (!v) return;
+      var data = loadDocData(m[0], sess.login);
+      if (String(data[m[1]] || "").trim()) return;
+      data[m[1]] = v;
+      saveDocData(m[0], data);
+      touched[m[0]] = true;
+    });
+    var time = st3Stored("st3_time");
+    if (time) {
+      var di = loadDocData("iop", sess.login);
+      if (!String(di.iop_resursy || "").trim()) {
+        di.iop_resursy = "Время на неделю: " + time;
+        saveDocData("iop", di);
+        touched.iop = true;
+      }
+    }
+    Object.keys(touched).forEach(function (doc) { fillDoc(doc); });
+    renderMetrics();
+    refreshBlockRows();
+    return touched;
+  }
+  window.applyStart3ToDocs = applyStart3ToDocs;
+
   function prefillDocFields(doc, defaults, login) {
     var key = docStorageKey(doc, login);
     try { if (localStorage.getItem(key)) return; } catch (e) { return; }
@@ -3333,6 +3574,7 @@
       restoreStress(data._stresses);
     }
     updateDocStatus(doc);
+    autoGrowAll(box);
   }
   function updateDocStatus(doc) {
     var st = document.getElementById("st-" + doc);
@@ -3354,15 +3596,795 @@
           var st = document.getElementById("st-" + doc);
           if (st) st.textContent = "Сохранено: " + new Date().toLocaleTimeString("ru-RU");
           updateDocStatus(doc);
+          scheduleMetrics();
         });
         el.addEventListener("change", function () {
           var data = collectDoc(doc);
           saveDocData(doc, data);
           updateDocStatus(doc);
+          scheduleMetrics();
         });
       });
     });
   }
+
+  /* ===== Матрица «занятие → документы» и метрики достижения цели ===== */
+  var DOC_SHORT = { reflex: "Рефлексия", iop: "ИОП", iom: "ИОМ", iup: "ИУП", proby: "Пробы", nabl: "Дневник", plan: "План ОГЭ", stress: "Способы", mate: "Матрица", semya: "Семья" };
+  var DOC_RUBRIC = {
+    iop: ["iop_cel", "iop_zachem", "iop_obraz", "iop_resursy", "iop_riski", "iop_krit"],
+    iom: ["fio", "klass", "shkola", "cel_year", "oblasti", "diagn_interesy", "diagn_sila", "res_dom", "krit_uchenik"],
+    iup: ["iup_fio", "iup_profil", "iup_vuz", "iup_obosn", "iup_predmety", "iup_sogl_rod", "iup_sogl_shk"]
+  };
+  var LESSON_DOCS = {
+    1: { title: "Вход в маршрут: ИОП, ИУП, ИОМ", contribs: [
+      { doc: "iom", label: "Паспорт маршрута", fields: ["fio", "klass", "shkola"] },
+      { doc: "reflex", label: "Входная рефлексия", fields: ["ref_q1", "ref_q5"] } ] },
+    2: { title: "Диагностика интересов и склонностей", contribs: [
+      { doc: "iom", label: "Интересы и сильные стороны", fields: ["diagn_interesy", "diagn_sila"] } ] },
+    3: { title: "Мир профессий: карта-обзор", contribs: [
+      { doc: "iop", label: "Зачем мне это", fields: ["iop_zachem"] },
+      { doc: "iom", label: "2–3 области интересов", fields: ["oblasti"] } ] },
+    4: { title: "Мои сильные стороны и предметы", contribs: [
+      { doc: "iom", label: "Что даётся и где зона роста", fields: ["diagn_sila", "diagn_deficit"] } ] },
+    5: { title: "Карта маршрута, версия 0.1", contribs: [
+      { doc: "iop", label: "Цель и образ результата", fields: ["iop_cel", "iop_obraz"] },
+      { doc: "iom", label: "Цель года и версия 0,1", fields: ["cel_year", "cel_long", "version"] } ] },
+    6: { title: "Профпроба: пробуем профессию руками", contribs: [
+      { doc: "proby", label: "Первая проба", fields: ["proby_obl", "proby_nrav", "proby_pol", "proby_itog"] } ] },
+    7: { title: "Один день на месте профессии", contribs: [
+      { doc: "nabl", label: "Дневник наблюдений", fields: ["nabl_mesto", "nabl_delal", "nabl_udivilo"] } ] },
+    8: { title: "Встреча с представителями профессий", contribs: [
+      { doc: "proby", label: "Новая проба и впечатления", fields: [] } ] },
+    9: { title: "Выбор 2–3 областей: стол сравнения", contribs: [
+      { doc: "iom", label: "Области уточнены", fields: ["oblasti"] },
+      { doc: "proby", label: "Вывод по пробам и план Б", fields: ["proby_vyvod", "proby_planb"] } ] },
+    10: { title: "Итоги года: карта 1.0", contribs: [
+      { doc: "iop", label: "Критерии успеха", fields: ["iop_krit"] },
+      { doc: "iom", label: "Разговор с родителями", fields: ["podpis_semya"] } ] },
+    11: { title: "ОГЭ по выбору: что и как выбрать", contribs: [
+      { doc: "iup", label: "Профиль и предварительные предметы", fields: ["iup_profil", "iup_predmety"] },
+      { doc: "iom", label: "Траектория после школы", fields: ["traekt"] } ] },
+    12: { title: "Профильные предметы: план подготовки", contribs: [
+      { doc: "plan", label: "План подготовки к ОГЭ", fields: ["plan_name", "plan_topics", "plan_crit"] } ] },
+    13: { title: "Дни открытых дверей: вузы и колледжи", contribs: [
+      { doc: "iup", label: "Вуз/СПО и связь с ИОМ", fields: ["iup_vuz", "iup_svyaz"] } ] },
+    14: { title: "Работа с тревожностью и самоэффективностью", contribs: [
+      { doc: "stress", label: "Способы справиться", fields: ["stress_sit", "stress_tehn", "stress_kak"] },
+      { doc: "iom", label: "Тревожность и самооценка", fields: ["diagn_trev"] } ] },
+    15: { title: "Карта маршрута 2.0: цели к ОГЭ", contribs: [
+      { doc: "iom", label: "Цель года обновлена", fields: ["cel_year"] },
+      { doc: "iop", label: "Цель уточнена", fields: ["iop_cel"] } ] },
+    16: { title: "Анализ результатов: пробники и диагностики", contribs: [
+      { doc: "iom", label: "Вывод по диагностике", fields: ["diagn_vyvod"] } ] },
+    17: { title: "Профиль и ИУП: предметы, уровни, часы", contribs: [
+      { doc: "iup", label: "Профиль, предметы, уровни, часы", fields: ["iup_fio", "iup_profil", "iup_predmety", "iup_obosn"] } ] },
+    18: { title: "Согласование с родителями и школой", contribs: [
+      { doc: "iup", label: "Согласования", fields: ["iup_sogl_rod", "iup_sogl_shk"] },
+      { doc: "iom", label: "Комментарий семьи", fields: ["podpis_semya"] } ] },
+    19: { title: "Рефлексия и защита маршрута", contribs: [
+      { doc: "iom", label: "Финальная версия", fields: ["version"] },
+      { doc: "iup", label: "Проверить все поля ИУП", allDoc: "iup" } ] },
+    20: { title: "Передача в 10 класс: сопровождение", contribs: [
+      { doc: "iom", label: "Дата следующей ревизии", fields: ["drev"] },
+      { doc: "iop", label: "Критерии успеха на год", fields: ["iop_krit"] } ] }
+  };
+  function docHasAny(doc, login) {
+    var d = loadDocData(doc, login);
+    return Object.keys(d).some(function (k) { return k.charAt(0) !== "_" && String(d[k] || "").trim() !== ""; });
+  }
+  function docFilledCount(doc, login) {
+    var d = loadDocData(doc, login);
+    return (DOC_RUBRIC[doc] || []).filter(function (f) { return String(d[f] || "").trim() !== ""; }).length;
+  }
+  function docPct(doc, login) {
+    var r = DOC_RUBRIC[doc] || [];
+    return r.length ? Math.round(docFilledCount(doc, login) / r.length * 100) : 0;
+  }
+  function contribDone(c, login) {
+    if (c.allDoc) return docPct(c.allDoc, login) >= 100;
+    if (!c.fields.length) return docHasAny(c.doc, login);
+    var d = loadDocData(c.doc, login);
+    return c.fields.every(function (f) { return String(d[f] || "").trim() !== ""; });
+  }
+  function lessonProgress(login) {
+    var doneMap = {}, closed = 0, total = 0, lessonsDone = 0, nextNo = 0;
+    for (var i = 1; i <= 20; i++) {
+      var L = LESSON_DOCS[i];
+      if (!L) continue;
+      var all = true;
+      L.contribs.forEach(function (c) {
+        total++;
+        if (contribDone(c, login)) closed++; else all = false;
+      });
+      doneMap[i] = all;
+      if (all) lessonsDone++;
+      else if (!nextNo) nextNo = i;
+    }
+    var vRaw = String((loadDocData("iom", login) || {}).version || "");
+    var version = "до 0,1 — стартовой версии ещё нет";
+    if (/^0,1/.test(vRaw)) version = "0,1 — стартовая версия";
+    if (/^1,0/.test(vRaw)) version = "1,0 — после первых проб";
+    if (/^2,0/.test(vRaw)) version = "2,0 — этап экзаменов и профиля";
+    if (/^финальная/.test(vRaw)) version = "финальная — итоговая версия";
+    return { doneMap: doneMap, closed: closed, total: total, lessonsDone: lessonsDone, nextNo: nextNo, version: version, versionRaw: vRaw };
+  }
+  function renderMetrics() {
+    var box = document.getElementById("doc-metrics");
+    if (!box) return;
+    var sess = getSession();
+    if (!sess || sess.role !== "shkolnik") { box.style.display = "none"; return; }
+    box.style.display = "block";
+    var m = lessonProgress(sess.login);
+    var rows = ["iop", "iom", "iup"].map(function (d) {
+      var p = docPct(d, sess.login), n = docFilledCount(d, sess.login), t = (DOC_RUBRIC[d] || []).length;
+      return '<div class="metric-row"><span>' + DOC_SHORT[d] + '</span>' +
+        '<span class="metric-bar"><i style="width:' + p + '%"></i></span>' +
+        '<span class="metric-val">' + p + '% · ' + n + '/' + t + '</span></div>';
+    }).join("");
+    var next = "";
+    if (m.nextNo) {
+      var L = LESSON_DOCS[m.nextNo];
+      var c = L.contribs[0];
+      var items = "";
+      if (c.fields && c.fields.length) {
+        var ddata = loadDocData(c.doc, sess.login);
+        items = c.fields.slice(0, 4).map(function (f) {
+          var ok = String(ddata[f] || "").trim() !== "";
+          return '<div class="mcheck ' + (ok ? "ok" : "no") + '">' + (ok ? "✓" : "—") + " " + esc(docFieldLabel(c.doc, f)) + "</div>";
+        }).join("");
+      } else {
+        var done0 = contribDone(c, sess.login);
+        items = '<div class="mcheck ' + (done0 ? "ok" : "no") + '">' + (done0 ? "✓" : "—") + " " + esc(c.label) + "</div>";
+      }
+      next = '<div class="mnext"><b>Следующий шаг:</b> занятие ' + m.nextNo + ' — «' + esc(L.title) + '»' +
+        '<div class="mcheck-cap">' + esc(c.label) + '</div>' + items +
+        '<button class="btn small" onclick="goFill(' + m.nextNo + ')">Открыть и заполнить →</button>' +
+        '<button class="btn small ghost" onclick="openAiBlock(' + m.nextNo + ',0)">Спросить ИИ →</button></div>';
+    } else {
+      next = '<p class="metrics-line"><b>Все шаги закрыты.</b> Проверь версии документов и собери пакет для тьютора.</p>';
+    }
+    var sent = null;
+    try { sent = localStorage.getItem("iop_sent_" + sess.login); } catch (e) {}
+    var sentLine = sent ? "передано тьютору " + new Date(parseInt(sent, 10)).toLocaleDateString("ru-RU") : "ещё не передавал(а)";
+    var rev = { sent: 0, ok: 0, ret: 0, items: [] };
+    Object.keys(LESSON_DOCS).forEach(function (k) {
+      var ln = parseInt(k, 10), LL = LESSON_DOCS[k];
+      LL.contribs.forEach(function (cc, ci) {
+        var s = blkEffective(sess.login, ln, ci);
+        if (s === "sent") rev.sent++;
+        else if (s === "ok") rev.ok++;
+        else if (s === "ret") {
+          rev.ret++;
+          var rc = getBlocks(sess.login)[blkId(ln, ci)] || {};
+          rev.items.push({ no: ln, idx: ci, label: (DOC_SHORT[cc.doc] || cc.doc) + " · " + cc.label, c: rc.c || "" });
+        }
+      });
+    });
+    var retHtml = rev.items.length ? '<div class="mnext"><b>Вернули на доработку</b>' + rev.items.map(function (it) {
+      return '<div class="mcheck no">• ' + esc(it.label) + (it.c ? ' — «' + esc(it.c) + '»' : '') +
+        ' <button class="btn small ghost" onclick="goFill(' + it.no + ',' + it.idx + ')">Открыть</button></div>';
+    }).join("") + '</div>' : "";
+    var lastRev = lastReviewAt(sess.login);
+    var revLine = lastRev
+      ? "последняя " + new Date(lastRev).toLocaleDateString("ru-RU") + " · следующая к " + new Date(lastRev + REV_PERIOD_DAYS * 86400000).toLocaleDateString("ru-RU")
+      : "ещё не проводилась";
+    box.innerHTML = "<h4>Мой прогресс</h4>" + rows +
+      '<p class="metrics-line"><b>Шаги:</b> закрыто ' + m.closed + ' из ' + m.total + ' · занятий полностью: ' + m.lessonsDone + ' из 20</p>' +
+      '<p class="metrics-line"><b>Версия маршрута:</b> ' + esc(m.version) + '</p>' +
+      '<p class="metrics-line"><b>Снимки версий:</b> ' + versionsLine(sess.login) +
+        ' <button class="btn small ghost" onclick="openVersions()">Открыть версии →</button></p>' +
+      '<p class="metrics-line"><b>Проверка:</b> на проверке ' + rev.sent + ' · подтверждено ' + rev.ok + ' · возвращено ' + rev.ret + '</p>' +
+      '<p class="metrics-line"><b>Сверка маршрута:</b> ' + revLine +
+        ' <button class="btn small ghost" onclick="openReview()">Провести сверку →</button></p>' +
+      retHtml +
+      next +
+      '<p class="metrics-line"><b>Для тьютора:</b> ' + sentLine + '</p>' +
+      '<details class="msee"><summary>Что видит тьютор</summary><div>Полноту ИОП, ИОМ и ИУП, версию маршрута, номера закрытых шагов и отправленные на проверку блоки. Рейтингов и сравнений с другими нет.</div></details>' +
+      '<p class="metrics-goal">Цель: ИОП, ИОМ и ИУП заполнены на 100% к занятию 20. Вехи версий: 0,1 (занятие 5) → 1,0 (10) → 2,0 (15) → финал (20).</p>';
+  }
+  var metricsTimer = null;
+  function scheduleMetrics() {
+    if (metricsTimer) clearTimeout(metricsTimer);
+    metricsTimer = setTimeout(function () { renderMetrics(); refreshBlockRows(); }, 250);
+  }
+  function metricsLineHtml(login) {
+    var m = lessonProgress(login);
+    return "<div style='background:var(--teal-soft);border:1px solid var(--teal);border-radius:8px;padding:.5rem .7rem;margin:.3rem 0;font-size:.84rem'>" +
+      "<b style='color:var(--teal)'>Готовность документов:</b> ИОП " + docPct("iop", login) + "% · ИОМ " + docPct("iom", login) + "% · ИУП " + docPct("iup", login) + "%" +
+      "<br><span style='color:var(--muted)'>версия: " + esc(m.version) + " · вклады: " + m.closed + " из " + m.total + "</span></div>";
+  }
+  /* ===== Статусы блоков: черновик → на проверке → подтверждено / возвращено ===== */
+  var BLK_PREFIX = "iop_blk_";
+  function getBlocks(login) {
+    try { return JSON.parse(localStorage.getItem(BLK_PREFIX + (login || ""))) || {}; } catch (e) { return {}; }
+  }
+  function setBlocks(login, o) {
+    try { localStorage.setItem(BLK_PREFIX + login, JSON.stringify(o)); } catch (e) {}
+  }
+  function blkId(no, idx) { return no + ":" + idx; }
+  function blkEffective(login, no, idx) {
+    var L = LESSON_DOCS[no];
+    var c = L && L.contribs[idx];
+    if (!c) return "empty";
+    var rec = getBlocks(login)[blkId(no, idx)];
+    if (rec && rec.s === "ok") return "ok";
+    if (rec && rec.s === "ret") return "ret";
+    if (rec && rec.s === "sent") return "sent";
+    return contribDone(c, login) ? "draft" : "empty";
+  }
+  function blkStateHtml(login, no, idx) {
+    var st = blkEffective(login, no, idx);
+    var rec = getBlocks(login)[blkId(no, idx)] || {};
+    var cls = "ld-st-empty", txt = "не заполнено";
+    if (st === "draft") { cls = "ld-st-draft"; txt = "черновик"; }
+    if (st === "sent") { cls = "ld-st-sent"; txt = "на проверке"; }
+    if (st === "ok") { cls = "ld-st-ok"; txt = "подтверждено ✓"; }
+    if (st === "ret") { cls = "ld-st-ret"; txt = "возвращено"; }
+    var btn = "";
+    if (st === "draft") btn = '<button class="btn small" onclick="sendBlock(' + no + ',' + idx + ')">Отправить тьютору</button>';
+    else if (st === "ret") btn = '<button class="btn small" onclick="sendBlock(' + no + ',' + idx + ')">Отправить снова</button>';
+    else if (st === "sent") btn = '<span class="ld-st-wait">ждёт проверки</span>';
+    else if (st === "ok") btn = '<span class="ld-st-wait">проверено</span>';
+    var cm = (st === "ret" && rec.c) ? '<div class="ld-st-cm">Вопрос тьютора: ' + esc(rec.c) + ' <button class="btn small ghost" onclick="goFill(' + no + ',' + idx + ')">Доработать →</button></div>' : "";
+    var aiBtn = '<button class="btn small ghost" onclick="openAiBlock(' + no + ',' + idx + ')">Спросить ИИ</button>';
+    return '<span class="ld-st ' + cls + '">' + txt + '</span>' + btn + aiBtn + cm;
+  }
+  function refreshBlockRows() {
+    var sess = getSession();
+    var rows = document.querySelectorAll(".ld-st-row");
+    if (!sess || sess.role !== "shkolnik") { rows.forEach(function (r) { r.style.display = "none"; }); return; }
+    rows.forEach(function (row) {
+      var p = String(row.getAttribute("data-blk") || "").split(":");
+      var no = parseInt(p[0], 10), idx = parseInt(p[1], 10);
+      var L = LESSON_DOCS[no], c = L && L.contribs[idx];
+      if (!c) return;
+      row.style.display = "flex";
+      row.innerHTML = '<span class="ld-st-name">' + esc(DOC_SHORT[c.doc] || c.doc) + ' · ' + esc(c.label) + '</span>' + blkStateHtml(sess.login, no, idx);
+    });
+  }
+  window.sendBlock = function (no, idx) {
+    var sess = getSession();
+    if (!sess || sess.role !== "shkolnik") return;
+    var L = LESSON_DOCS[no], c = L && L.contribs[idx];
+    if (!c) return;
+    if (!contribDone(c, sess.login)) { alert("Сначала заполни все поля этого блока — тогда его можно отправить."); return; }
+    var all = getBlocks(sess.login);
+    all[blkId(no, idx)] = { s: "sent", at: Date.now(), by: sess.login };
+    setBlocks(sess.login, all);
+    try { localStorage.setItem("iop_sent_" + sess.login, String(Date.now())); } catch (e) {}
+    refreshBlockRows();
+    renderMetrics();
+  };
+  window.approveBlock = function (login, no, idx) {
+    var sess = getSession();
+    if (!sess || sess.role !== "tyutor") return;
+    var all = getBlocks(login);
+    all[blkId(no, idx)] = { s: "ok", at: Date.now(), by: sess.login };
+    setBlocks(login, all);
+    renderTutorPanel();
+  };
+  window.returnBlock = function (login, no, idx) {
+    var sess = getSession();
+    if (!sess || sess.role !== "tyutor") return;
+    var cm = prompt("Что доработать? Напиши один конкретный вопрос ученику:");
+    if (cm === null) return;
+    var all = getBlocks(login);
+    all[blkId(no, idx)] = { s: "ret", at: Date.now(), by: sess.login, c: String(cm || "").slice(0, 300) };
+    setBlocks(login, all);
+    renderTutorPanel();
+  };
+  /* ===== Версии-снимки документов на контрольных точках ===== */
+  var VER_POINTS = [
+    { label: "0,1", lesson: 5 },
+    { label: "1,0", lesson: 10 },
+    { label: "2,0", lesson: 15 },
+    { label: "финал", lesson: 20 }
+  ];
+  function verKey(login) { return "iop_ver_" + (login || ""); }
+  function getVersions(login) { try { return JSON.parse(localStorage.getItem(verKey(login))) || {}; } catch (e) { return {}; } }
+  function setVersions(login, o) { try { localStorage.setItem(verKey(login), JSON.stringify(o)); } catch (e) {} }
+  function versionsLine(login) {
+    var v = getVersions(login);
+    return VER_POINTS.map(function (p) { return p.label + (v[p.label] ? " ✓" : " —"); }).join(" · ");
+  }
+  function verModal() {
+    var m = document.getElementById("verModal");
+    if (!m) {
+      m = document.createElement("div");
+      m.id = "verModal";
+      m.className = "doc-modal";
+      m.onclick = function (e) { if (e.target === m) closeVersions(); };
+      m.innerHTML = "<div class='dm-panel' style='max-width:780px'><div id='verBody'></div></div>";
+      document.body.appendChild(m);
+    }
+    return m;
+  }
+  window.closeVersions = function () {
+    var m = document.getElementById("verModal");
+    if (m) m.style.display = "none";
+  };
+  window.openVersions = function (login) {
+    var sess = getSession();
+    if (!sess) return;
+    window.__verWho = login || sess.login;
+    verModal().style.display = "block";
+    renderVerList();
+  };
+  function renderVerList() {
+    var who = window.__verWho;
+    var sess = getSession();
+    var canEdit = !!(sess && sess.role === "shkolnik" && sess.login === who);
+    var v = getVersions(who);
+    var doneMap = lessonProgress(who).doneMap;
+    var vRaw = String((loadDocData("iom", who) || {}).version || "");
+    var rows = VER_POINTS.map(function (p) {
+      var snap = v[p.label];
+      var match = p.label === "финал" ? /^финальная/.test(vRaw) : vRaw.indexOf(p.label) === 0;
+      var avail = !!doneMap[p.lesson] && match;
+      var acts = [];
+      if (snap) {
+        acts.push("<button class='btn small ghost' onclick=\"showVerDiff('" + p.label + "')\">Сравнить</button>");
+        if (canEdit) {
+          acts.push("<button class='btn small ghost' onclick=\"takeVer('" + p.label + "', true)\">Обновить</button>");
+          acts.push("<button class='btn small warn' onclick=\"rollbackVer('" + p.label + "')\">Вернуть</button>");
+        }
+      } else if (canEdit) {
+        acts.push(avail
+          ? "<button class='btn small teal' onclick=\"takeVer('" + p.label + "')\">Зафиксировать</button>"
+          : "<span style='font-size:.78rem;color:var(--muted)'>занятие " + p.lesson + " + версия «" + p.label + "» в ИОМ</span>");
+      }
+      return "<div class='ver-row'><b>" + p.label + "</b><span class='ver-date'>" +
+        (snap ? new Date(snap.at).toLocaleDateString("ru-RU") : "не зафиксирована") + "</span>" +
+        (acts.join(" ") || "<span style='font-size:.78rem;color:var(--muted)'>—</span>") + "</div>";
+    }).join("");
+    document.getElementById("verBody").innerHTML = "<h2>Версии маршрута</h2>" +
+      "<p style='color:var(--muted);font-size:.86rem'>Снимок ИОП, ИОМ и ИУП на контрольных точках. Сравнение показывает, что изменилось с момента снимка.</p>" +
+      rows +
+      "<div class='dm-actions'><button class='btn small ghost' onclick='closeVersions()'>Закрыть</button></div>";
+  }
+  window.renderVerList = renderVerList;
+  window.takeVer = function (label, force) {
+    var sess = getSession(), who = window.__verWho;
+    if (!sess || sess.role !== "shkolnik" || sess.login !== who) return;
+    var v = getVersions(who);
+    if (v[label] && !force && !confirm("Снимок версии " + label + " уже есть. Обновить его?")) return;
+    v[label] = { at: Date.now(), docs: {
+      iop: loadDocData("iop", who), iom: loadDocData("iom", who), iup: loadDocData("iup", who)
+    } };
+    setVersions(who, v);
+    renderVerList();
+    renderMetrics();
+  };
+  window.showVerDiff = function (label) {
+    var who = window.__verWho;
+    var snap = getVersions(who)[label];
+    if (!snap) return;
+    var html = "<h2>Версия " + esc(label) + " → сейчас</h2>";
+    var any = false;
+    ["iop", "iom", "iup"].forEach(function (doc) {
+      var oldD = (snap.docs && snap.docs[doc]) || {};
+      var curD = loadDocData(doc, who);
+      var keys = {};
+      Object.keys(oldD).forEach(function (k) { keys[k] = 1; });
+      Object.keys(curD).forEach(function (k) { keys[k] = 1; });
+      var items = [];
+      Object.keys(keys).forEach(function (k) {
+        if (k.charAt(0) === "_") return;
+        var a = String(oldD[k] || "").trim(), b = String(curD[k] || "").trim();
+        if (a === b) return;
+        var cut = function (s) { return s.length > 120 ? s.slice(0, 120) + "…" : s; };
+        items.push("<div class='diff-item'><b>" + esc(docFieldLabel(doc, k)) + ":</b> " +
+          (a ? "<span class='diff-old'>" + esc(cut(a)) + "</span> → " : "") +
+          "<span class='diff-new'>" + esc(cut(b) || "(пусто)") + "</span></div>");
+      });
+      if (items.length) {
+        any = true;
+        html += "<div class='diff-doc'><h3>" + esc(DOC_TITLES[doc] || doc) + "</h3>" + items.join("") + "</div>";
+      }
+    });
+    if (!any) html += "<p style='color:var(--muted)'>Изменений нет — документы совпадают со снимком.</p>";
+    html += "<div class='dm-actions'><button class='btn small ghost' onclick='renderVerList()'>← К списку версий</button>" +
+      "<button class='btn small ghost' onclick='closeVersions()'>Закрыть</button></div>";
+    document.getElementById("verBody").innerHTML = html;
+  };
+  window.rollbackVer = function (label) {
+    var sess = getSession(), who = window.__verWho;
+    if (!sess || sess.role !== "shkolnik" || sess.login !== who) return;
+    var snap = getVersions(who)[label];
+    if (!snap) return;
+    if (!confirm("Вернуть ИОП, ИОМ и ИУП к снимку " + label + "? Текущие правки будут заменены.")) return;
+    ["iop", "iom", "iup"].forEach(function (doc) {
+      saveDocData(doc, (snap.docs && snap.docs[doc]) || {});
+      fillDoc(doc);
+    });
+    var bl = getBlocks(who);
+    Object.keys(bl).forEach(function (k) {
+      var p = String(k).split(":");
+      var no = parseInt(p[0], 10), ci = parseInt(p[1], 10);
+      var L = LESSON_DOCS[no], c = L && L.contribs[ci];
+      if (!c || !contribDone(c, who)) delete bl[k];
+    });
+    setBlocks(who, bl);
+    refreshBlockRows();
+    renderMetrics();
+    renderVerList();
+  };
+  /* ===== ИИ-помощник: самопроверка по рубрике и промпт для чата ===== */
+  var FIELD_RULES = {
+    iop_cel: { min: 40, verb: true, time: true, hint: "цель с глаголом и сроком: «к концу 9 класса выбрать…»" },
+    iop_zachem: { min: 30, hint: "что изменится в жизни, когда цель будет достигнута" },
+    iop_obraz: { min: 40, measurable: true, hint: "проверяемый признак: что увижу или смогу сделать" },
+    iop_resursy: { min: 25, hint: "люди, время и материалы, которые уже есть" },
+    iop_riski: { min: 30, both: true, hint: "помеха + что делаю, одна строка на каждую" },
+    iop_krit: { min: 25, hint: "2–3 проверяемых критерия, а не «стараться лучше»" },
+    cel_year: { min: 40, verb: true, time: true, hint: "цель на год: глагол + срок + измеримость" },
+    cel_long: { min: 40, hint: "большая цель на два года" },
+    oblasti: { min: 8, multi: true, hint: "2–3 области через запятую" },
+    diagn_interesy: { min: 20, hint: "что откликается: занятия, темы, хобби" },
+    diagn_sila: { min: 20, hint: "5 сильных сторон" },
+    diagn_deficit: { min: 20, hint: "где нужна поддержка" },
+    diagn_trev: { min: 20, hint: "что замечаешь перед контрольными" },
+    diagn_vyvod: { min: 25, hint: "одно-два предложения о том, что понял(а)" },
+    res_dom: { min: 20, hint: "время, место, техника, поддержка" },
+    res_shkola: { min: 20, hint: "кружки, факультативы, консультации" },
+    krit_uchenik: { min: 25, hint: "как ты сам(а) поймёшь, что этап успешен" },
+    iup_profil: { min: 8, hint: "профиль из ФГОС или название из локального акта школы" },
+    iup_vuz: { min: 10, hint: "вуз/СПО/сфера — можно примерно" },
+    iup_obosn: { min: 40, hint: "почему именно эти предметы на углублённом уровне" },
+    iup_predmety: { min: 40, hint: "предмет — уровень — часы в неделю" },
+    iup_sogl_rod: { min: 20, hint: "что согласовано с родителями" },
+    iup_sogl_shk: { min: 20, hint: "что подтвердила школа" }
+  };
+  function fieldIssues(key, val) {
+    var v = String(val || "").trim();
+    var r = FIELD_RULES[key] || { min: 20 };
+    var out = [];
+    if (!v) return ["не заполнено"];
+    if (v.length < (r.min || 20)) out.push("коротко (" + v.length + " симв.) — добавь детали");
+    if (r.verb && !/(выбра|подготов|попроб|науч|сдат|поступ|поня|определ|сдела|созда|собер|разбер|найти|узна|сравн|провер)/i.test(v)) out.push("нет действия: начни с глагола");
+    if (r.time && !/(класс|год|к\s|маю|сентябр|октябр|ноябр|декабр|январ|феврал|март|апрел|май|июн|четверт|20\d\d)/i.test(v)) out.push("нет срока: добавь «к концу 9 класса» или «к маю 2027»");
+    if (r.measurable && !/(не ниже|не менее|смогу|сдам|выберу|решу|объясню|покажу|\d)/i.test(v)) out.push("нет проверяемого признака результата");
+    if (r.both && !/[—\-;.]/.test(v)) out.push("раздели: помеха — что делаю");
+    if (r.multi) {
+      var parts = v.split(/[,;/]/).filter(function (x) { return x.trim().length > 1; });
+      if (parts.length < 2) out.push("нужно 2–3 области через запятую");
+    }
+    return out;
+  }
+  function buildBlockPrompt(no, idx) {
+    var sess = getSession();
+    var us = getUsers().find(function (u) { return u.login === sess.login; }) || {};
+    var L = LESSON_DOCS[no], c = L.contribs[idx];
+    var data = loadDocData(c.doc, sess.login);
+    var iom = loadDocData("iom", sess.login);
+    var lines = [];
+    lines.push("Ты — помощник школьника. Я заполняю свой индивидуальный образовательный маршрут и хочу сформулировать блок сам(а). Не пиши за меня готовый текст.");
+    lines.push("");
+    lines.push("Контекст: " + (us.klass ? us.klass + " класс" : "школьник") + (us.ou ? ", " + us.ou : "") + ".");
+    lines.push("Документ: " + (DOC_TITLES[c.doc] || c.doc) + ".");
+    lines.push("Блок: " + c.label + ".");
+    if (iom.oblasti) lines.push("Мои интересы: " + iom.oblasti + ".");
+    if (iom.cel_year) lines.push("Моя цель года: " + iom.cel_year + ".");
+    lines.push("");
+    lines.push("Что у меня уже написано:");
+    c.fields.forEach(function (f) {
+      var v = String(data[f] || "").trim();
+      lines.push("— " + docFieldLabel(c.doc, f) + ": " + (v || "(пока пусто)"));
+    });
+    lines.push("");
+    lines.push("Критерии хорошего ответа:");
+    c.fields.forEach(function (f) {
+      var r = FIELD_RULES[f];
+      if (r && r.hint) lines.push("— " + docFieldLabel(c.doc, f) + ": " + r.hint);
+    });
+    lines.push("");
+    lines.push("Сделай так:");
+    lines.push("1) задай мне 3–5 коротких вопросов по этому блоку — по одному, не списком;");
+    lines.push("2) после моих ответов предложи 2 варианта формулировки моими словами, коротко;");
+    lines.push("3) скажи, чего не хватает по критериям. Без общих фраз вроде «стараться лучше».");
+    return lines.join("\n");
+  }
+  function aiModal() {
+    var m = document.getElementById("aiModal");
+    if (!m) {
+      m = document.createElement("div");
+      m.id = "aiModal";
+      m.className = "doc-modal";
+      m.onclick = function (e) { if (e.target === m) closeAi(); };
+      m.innerHTML = "<div class='dm-panel' style='max-width:760px'><div id='aiBody'></div></div>";
+      document.body.appendChild(m);
+    }
+    return m;
+  }
+  window.closeAi = function () {
+    var m = document.getElementById("aiModal");
+    if (m) m.style.display = "none";
+  };
+  function aiBlockHtml(no, idx) {
+    var sess = getSession();
+    var L = LESSON_DOCS[no], c = L.contribs[idx];
+    var data = loadDocData(c.doc, sess.login);
+    var prompt = buildBlockPrompt(no, idx);
+    var total = 0;
+    var items = c.fields.map(function (f) {
+      var v = String(data[f] || "").trim();
+      var issues = fieldIssues(f, v);
+      total += issues.length;
+      return '<li class="' + (issues.length ? "no" : "ok") + '"><b>' + esc(docFieldLabel(c.doc, f)) + ':</b> ' +
+        (issues.length ? esc(issues.join("; ")) : "ок") + '</li>';
+    }).join("");
+    var verdict = total === 0
+      ? '<p class="ai-hint" style="color:#137a4a"><b>По рубрике блок готов.</b> Можно отправлять тьютору.</p>'
+      : '<p class="ai-hint"><b>Что улучшить:</b> начни с первого пункта списка.</p>';
+    return "<h2>Помощь ИИ: " + esc(c.label) + "</h2>" +
+      '<div class="ai-block"><div class="ai-hint"><b>1. Самопроверка по рубрике</b> — работает без интернета.</div>' +
+      '<ul class="ai-list">' + (items || '<li class="no">в блоке нет полей</li>') + '</ul>' + verdict + '</div>' +
+      '<div class="ai-block"><div class="ai-hint"><b>2. Промпт для чата ИИ.</b> Скопируй и вставь в DeepSeek или другой чат — он задаст вопросы, а не напишет за тебя.</div>' +
+      '<textarea id="aiPrompt" readonly rows="10" style="width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:10px;padding:.7rem;font:12.5px/1.5 monospace;background:#f8fafb">' + esc(prompt) + '</textarea>' +
+      '<div class="dm-actions"><button class="btn small teal" onclick="copyAiPrompt()">Скопировать промпт</button>' +
+      "<button class='btn small ghost' onclick='closeAi();goFill(" + no + "," + idx + ")'>Открыть поля блока</button>" +
+      "<button class='btn small ghost' onclick='openAiBlock(" + no + "," + idx + ")'>Проверить ещё раз</button></div></div>";
+  }
+  window.openAiBlock = function (no, idx) {
+    var sess = getSession();
+    if (!sess || sess.role !== "shkolnik") return;
+    var L = LESSON_DOCS[no], c = L && L.contribs[idx];
+    if (!c) return;
+    aiModal().style.display = "block";
+    document.getElementById("aiBody").innerHTML = aiBlockHtml(no, idx);
+  };
+  window.copyAiPrompt = function () {
+    var ta = document.getElementById("aiPrompt");
+    if (!ta) return;
+    try {
+      ta.removeAttribute("readonly");
+      ta.select();
+      document.execCommand("copy");
+      ta.readOnly = true;
+      var b = document.querySelector("#aiBody .btn.teal");
+      if (b) { var o = b.textContent; b.textContent = "Скопировано ✓"; setTimeout(function () { b.textContent = o; }, 1500); }
+    } catch (e) {
+      try { navigator.clipboard.writeText(ta.value); } catch (e2) {}
+    }
+  };
+  /* ===== Сверка маршрута раз в четверть: план-факт и контрольные точки ===== */
+  var REV_PERIOD_DAYS = 84;
+  function revKey(login) { return "iop_rev_" + (login || ""); }
+  function getReviews(login) { try { return JSON.parse(localStorage.getItem(revKey(login))) || []; } catch (e) { return []; } }
+  function setReviews(login, arr) { try { localStorage.setItem(revKey(login), JSON.stringify(arr)); } catch (e) {} }
+  function lastReviewAt(login) {
+    var r = getReviews(login);
+    return r.length ? r[r.length - 1].at : 0;
+  }
+  function revModal() {
+    var m = document.getElementById("revModal");
+    if (!m) {
+      m = document.createElement("div");
+      m.id = "revModal";
+      m.className = "doc-modal";
+      m.onclick = function (e) { if (e.target === m) closeReview(); };
+      m.innerHTML = "<div class='dm-panel' style='max-width:760px'><div id='revBody'></div></div>";
+      document.body.appendChild(m);
+    }
+    return m;
+  }
+  window.closeReview = function () {
+    var m = document.getElementById("revModal");
+    if (m) m.style.display = "none";
+  };
+  function reviewPointsHtml(sel) {
+    var opts = [["", "—"], ["ok", "достигнута"], ["moved", "сдвинулась"], ["drop", "отказался(-ась)"]];
+    return VER_POINTS.map(function (p, i) {
+      var cur = sel && sel[p.label] ? sel[p.label] : "";
+      return '<div class="ver-row"><b>' + p.label + '</b><select id="rv_p' + i + '" style="flex:1 1 180px;padding:.35rem .5rem;border:1.5px solid #d5dce4;border-radius:8px">' +
+        opts.map(function (o) { return '<option value="' + o[0] + '"' + (cur === o[0] ? " selected" : "") + '>' + o[1] + '</option>'; }).join("") +
+        '</select></div>';
+    }).join("");
+  }
+  window.openReview = function () {
+    var sess = getSession();
+    if (!sess || sess.role !== "shkolnik") return;
+    revModal().style.display = "block";
+    renderReviewForm();
+  };
+  function renderReviewForm() {
+    var sess = getSession();
+    var iup = loadDocData("iup", sess.login);
+    var plan = String(iup.iup_predmety || "").trim();
+    var html = "<h2>Сверка маршрута</h2>" +
+      "<p style='color:var(--muted);font-size:.86rem'>Раз в четверть, 10–15 минут. Что получилось, что изменилось и что делаю до следующей сверки. Ответы сохраняются вместе со снимком документов.</p>" +
+      "<div class='ai-block'><div class='ai-hint'><b>1. Что получилось за это время?</b></div>" +
+      "<textarea id='rv_q1' rows='3' style='width:100%;box-sizing:border-box;border:1.5px solid #d5dce4;border-radius:10px;padding:.6rem'></textarea></div>" +
+      "<div class='ai-block'><div class='ai-hint'><b>2. Что изменилось в планах?</b></div>" +
+      "<textarea id='rv_q2' rows='3' style='width:100%;box-sizing:border-box;border:1.5px solid #d5dce4;border-radius:10px;padding:.6rem'></textarea></div>" +
+      "<div class='ai-block'><div class='ai-hint'><b>3. Что делаю до следующей сверки?</b></div>" +
+      "<textarea id='rv_q3' rows='3' style='width:100%;box-sizing:border-box;border:1.5px solid #d5dce4;border-radius:10px;padding:.6rem'></textarea></div>" +
+      "<div class='ai-block'><div class='ai-hint'><b>План-факт по ИУП.</b> План из документа: " + (plan ? esc(plan) : "пока не заполнен") + "</div>" +
+      "<textarea id='rv_fact' rows='3' placeholder='Что реально получилось: предметы, часы, что не успел(а)' style='width:100%;box-sizing:border-box;border:1.5px solid #d5dce4;border-radius:10px;padding:.6rem'></textarea></div>" +
+      "<div class='ai-block'><div class='ai-hint'><b>Контрольные точки ИОМ</b></div>" + reviewPointsHtml(null) + "</div>" +
+      "<div class='dm-actions'><button class='btn small teal' onclick='saveReview()'>Сохранить сверку</button>" +
+      "<button class='btn small ghost' onclick='closeReview()'>Закрыть</button></div>";
+    document.getElementById("revBody").innerHTML = html;
+    autoGrowAll(document.getElementById("revBody"));
+  }
+  window.saveReview = function () {
+    var sess = getSession();
+    if (!sess || sess.role !== "shkolnik") return;
+    var q3 = (document.getElementById("rv_q3") || {}).value || "";
+    if (!String(q3).trim()) { alert("Заполни третий вопрос: что делаю до следующей сверки."); return; }
+    var points = {};
+    VER_POINTS.forEach(function (p, i) {
+      var s = document.getElementById("rv_p" + i);
+      if (s && s.value) points[p.label] = s.value;
+    });
+    var rec = {
+      at: Date.now(),
+      q1: (document.getElementById("rv_q1") || {}).value || "",
+      q2: (document.getElementById("rv_q2") || {}).value || "",
+      q3: q3,
+      plan: String((loadDocData("iup", sess.login) || {}).iup_predmety || ""),
+      fact: (document.getElementById("rv_fact") || {}).value || "",
+      points: points,
+      docs: { iop: loadDocData("iop", sess.login), iom: loadDocData("iom", sess.login), iup: loadDocData("iup", sess.login) }
+    };
+    var arr = getReviews(sess.login);
+    arr.push(rec);
+    setReviews(sess.login, arr);
+    renderReviewHistory();
+    renderMetrics();
+  };
+  function reviewHistoryHtml(login, readOnly) {
+    var arr = getReviews(login);
+    if (!arr.length) return "<p style='color:var(--muted)'>Сверок ещё не было.</p>";
+    return arr.slice().reverse().map(function (r) {
+      var pts = VER_POINTS.map(function (p) {
+        var v = r.points && r.points[p.label];
+        var txt = v === "ok" ? "достигнута" : v === "moved" ? "сдвинулась" : v === "drop" ? "отказался(-ась)" : "—";
+        return p.label + ": " + txt;
+      }).join(" · ");
+      return "<div class='ai-block' style='border-bottom:1px solid var(--line);padding-bottom:.5rem'>" +
+        "<div class='ver-row'><b>" + new Date(r.at).toLocaleDateString("ru-RU") + "</b><span class='ver-date'>" + esc(pts) + "</span></div>" +
+        (r.q1 ? "<div class='diff-item'><b>Что получилось:</b> " + esc(r.q1) + "</div>" : "") +
+        (r.q2 ? "<div class='diff-item'><b>Что изменилось:</b> " + esc(r.q2) + "</div>" : "") +
+        (r.q3 ? "<div class='diff-item'><b>Дальше:</b> " + esc(r.q3) + "</div>" : "") +
+        (r.fact ? "<div class='diff-item'><b>План-факт ИУП:</b> " + esc(r.fact) + "</div>" : "") +
+        "</div>";
+    }).join("");
+  }
+  function renderReviewHistory() {
+    var sess = getSession();
+    if (!sess) return;
+    document.getElementById("revBody").innerHTML = "<h2>Сверки маршрута</h2>" +
+      "<p style='color:var(--muted);font-size:.86rem'>История сверок: дата, контрольные точки и план-факт по ИУП.</p>" +
+      reviewHistoryHtml(sess.login, false) +
+      "<div class='dm-actions'><button class='btn small teal' onclick='renderReviewForm()'>Новая сверка</button>" +
+      "<button class='btn small ghost' onclick='closeReview()'>Закрыть</button></div>";
+  }
+  window.openReviews = function (login) {
+    var sess = getSession();
+    if (!sess) return;
+    var who = login || sess.login;
+    revModal().style.display = "block";
+    document.getElementById("revBody").innerHTML = "<h2>Сверки маршрута ученика</h2>" +
+      "<p style='color:var(--muted);font-size:.86rem'>Только просмотр: что ученик отметил на сверках.</p>" +
+      reviewHistoryHtml(who, true) +
+      "<div class='dm-actions'><button class='btn small ghost' onclick='closeReview()'>Закрыть</button></div>";
+  };
+  function renderTutorAttention() {    var box = document.getElementById("tutor-attention");
+    if (!box) return;
+    var sess = getSession();
+    if (!sess || sess.role !== "tyutor") { box.innerHTML = ""; return; }
+    var users = getUsers().filter(function (u) { return u.role === "shkolnik" && u.tutorId === sess.login; });
+    if (!users.length) { box.innerHTML = ""; return; }
+    var now = Date.now(), sum = 0, ready = 0, waiting = 0, rows = [];
+    users.forEach(function (u) {
+      var m = lessonProgress(u.login);
+      var avg = Math.round((docPct("iop", u.login) + docPct("iom", u.login) + docPct("iup", u.login)) / 3);
+      sum += avg;
+      if (avg >= 80) ready++;
+      var seen = parseInt(localStorage.getItem("iop_seen_" + u.login) || "0", 10);
+      var days = seen ? Math.floor((now - seen) / 86400000) : null;
+      var ubl = getBlocks(u.login);
+      var sentCnt = Object.keys(ubl).filter(function (k) { return ubl[k] && ubl[k].s === "sent"; }).length;
+      var flags = [];
+      if (days === null) flags.push("ещё не заходил(а)");
+      else if (days >= 7) flags.push("не заходил(а) " + days + " дн.");
+      if (sentCnt) { flags.push(sentCnt === 1 ? "работа ждёт проверки" : "работ ждут проверки: " + sentCnt); waiting++; }
+      var lastRev = lastReviewAt(u.login);
+      var revWeeks = lastRev ? Math.floor((now - lastRev) / (7 * 86400000)) : null;
+      if (revWeeks === null) flags.push("сверок не было");
+      else if (revWeeks >= 8) flags.push("нет сверки " + revWeeks + " нед.");
+      if (m.nextNo) flags.push("шаг " + m.nextNo + " не закрыт");
+      rows.push({ u: u, avg: avg, flags: flags, ver: m.version });
+    });
+    rows.sort(function (a, b) { return (b.flags.length - a.flags.length) || (a.avg - b.avg); });
+    var top = rows.slice(0, 6).map(function (r) {
+      var chips = r.flags.map(function (f) { return '<span class="attn-flag">' + esc(f) + '</span>'; }).join(" ");
+      return '<div class="attn-row"><b style="flex:1 1 150px">' + esc(r.u.fio) + '</b>' +
+        '<span style="color:var(--muted);font-size:.8rem">' + r.avg + '% · ' + esc(String(r.ver).split(" — ")[0]) + '</span>' + chips +
+        '<button class="btn small ghost" onclick="pickTutorStudent(\'' + r.u.login + '\')">Открыть</button></div>';
+    }).join("");
+    var queue = [];
+    users.forEach(function (u) {
+      var bl = getBlocks(u.login);
+      Object.keys(bl).forEach(function (k) {
+        if (!bl[k] || bl[k].s !== "sent") return;
+        var p = String(k).split(":");
+        var no = parseInt(p[0], 10), idx = parseInt(p[1], 10);
+        var L = LESSON_DOCS[no], c = L && L.contribs[idx];
+        if (!c) return;
+        queue.push({ login: u.login, fio: u.fio, no: no, idx: idx, at: bl[k].at || 0,
+          label: (DOC_SHORT[c.doc] || c.doc) + " · " + c.label });
+      });
+    });
+    queue.sort(function (a, b) { return a.at - b.at; });
+    var qHtml = queue.length ? queue.slice(0, 8).map(function (q) {
+      return '<div class="attn-row"><b style="flex:1 1 160px">' + esc(q.fio) + '</b>' +
+        '<span style="font-size:.8rem;color:var(--muted)">занятие ' + q.no + ' · ' + esc(q.label) + '</span>' +
+        '<button class="btn small teal" onclick="approveBlock(\'' + q.login + '\',' + q.no + ',' + q.idx + ')">Подтвердить</button>' +
+        '<button class="btn small warn" onclick="returnBlock(\'' + q.login + '\',' + q.no + ',' + q.idx + ')">Вернуть</button></div>';
+    }).join("") : '<p class="metrics-line">Очередь пуста — все работы проверены.</p>';
+    box.innerHTML = "<div class='metrics-card' style='margin:.2rem 0 .8rem'><h4>На проверке" + (queue.length ? " · " + queue.length : "") + "</h4>" + qHtml + "</div>" +
+      "<div class='metrics-card' style='margin:.2rem 0 .8rem'><h4>Требуют внимания</h4>" +
+      '<p class="metrics-line">Учеников: ' + users.length + ' · средняя готовность ' + Math.round(sum / users.length) + '% · ≥80%: ' + ready + ' · ждут проверки: ' + waiting + '</p>' +
+      (top || '<p class="metrics-line">Сигналов нет — все ученики двигаются.</p>') + "</div>";
+  }
+  window.pickTutorStudent = function (login) {
+    var sel = document.getElementById("tutor-student");
+    if (sel) sel.value = login;
+    renderTutorPanel();
+    var panel = document.getElementById("dash-tutor");
+    if (panel) { try { panel.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) {} }
+  };
+  function injectLessonDocs() {
+    document.querySelectorAll("#route-stages .lesson").forEach(function (box, i) {
+      var no = i + 1, L = LESSON_DOCS[no];
+      if (!L || box.querySelector(".less-docs")) return;
+      var chips = L.contribs.map(function (c) {
+        return '<span class="ld-chip"><b>' + (DOC_SHORT[c.doc] || c.doc) + '</b> · ' + esc(c.label) + '</span>';
+      }).join("");
+      var div = document.createElement("div");
+      div.className = "less-docs";
+      var rowsHtml = L.contribs.map(function (c, ci) {
+        return '<div class="ld-st-row" data-blk="' + no + ':' + ci + '"></div>';
+      }).join("");
+      div.innerHTML = '<span class="ld-cap">Вклад в документы:</span>' + chips +
+        '<div class="ld-statuses">' + rowsHtml + '</div>' +
+        '<div class="ld-btn"><button class="btn small ghost" onclick="goFill(' + no + ')">Заполнить сейчас →</button></div>';
+      box.appendChild(div);
+    });
+    refreshBlockRows();
+  }
+  window.goFill = function (no, ci) {
+    var L = LESSON_DOCS[no];
+    if (!L) return;
+    var c = L.contribs[ci || 0];
+    if (!c) return;
+    var ids = { iop: "diop", iom: "diom", iup: "diup", proby: "dproby", nabl: "dnabl", plan: "dplan", stress: "dstress", reflex: "dreflex" };
+    var id = ids[c.doc] || ("d" + c.doc);
+    showView("docs");
+    var tab = null;
+    document.querySelectorAll(".docs-tabs button").forEach(function (b) {
+      var oc = b.getAttribute("onclick") || "";
+      if (oc.indexOf("'" + id + "'") > -1) tab = b;
+    });
+    showDoc(id, tab);
+    var box = document.querySelector('.doc-item[data-doc="' + c.doc + '"]');
+    if (!box) return;
+    var firstEmpty = null;
+    c.fields.forEach(function (f) {
+      var fld = box.querySelector('[data-f="' + f + '"]');
+      if (!fld) return;
+      fld.classList.add("field-flash");
+      setTimeout(function () { fld.classList.remove("field-flash"); }, 3200);
+      if (!firstEmpty && !String(fld.value || "").trim()) firstEmpty = fld;
+    });
+    var target = firstEmpty || box;
+    setTimeout(function () {
+      try { target.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) { try { target.scrollIntoView(); } catch (e2) {} }
+      if (firstEmpty) { try { firstEmpty.focus({ preventScroll: true }); } catch (e) {} }
+    }, 80);
+  };
 
   /* ==== Динамические пробы в таблице сравнения ==== */
   function renumberProbas() {
@@ -3968,6 +4990,7 @@
     var item = document.getElementById(id);
     if (item) item.classList.add("active");
     if (btn) btn.classList.add("active");
+    autoGrowAll(item);
   };
   function docFieldLabel(doc, key) {
     var el = document.querySelector('.doc-item[data-doc="' + doc + '"] [data-f="' + key + '"]');
@@ -4140,6 +5163,8 @@
     });
     var headTxt = lines.join("\n");
     if (!any) headTxt += "Документы ещё не заполнены. Заполни формы и собери работу снова.";
+    try { if (sess) localStorage.setItem("iop_sent_" + sess.login, String(Date.now())); } catch (e) {}
+    try { renderMetrics(); } catch (e) {}
     var modal = document.getElementById("workModal");
     if (!modal) {
       modal = document.createElement("div");
@@ -4206,9 +5231,22 @@
     document.body.appendChild(a); a.click();
     setTimeout(function () { URL.revokeObjectURL(a.href); document.body.removeChild(a); }, 1500);
   };
+  function autoGrowTa(ta) {
+    if (!ta || ta.tagName !== "TEXTAREA") return;
+    if (ta.scrollHeight === 0) return;
+    ta.style.height = "auto";
+    ta.style.height = Math.max(ta.scrollHeight + 2, 96) + "px";
+  }
+  function autoGrowAll(root) {
+    (root || document).querySelectorAll("textarea").forEach(function (ta) { autoGrowTa(ta); });
+  }
+  document.addEventListener("input", function (e) {
+    if (e.target && e.target.tagName === "TEXTAREA") autoGrowTa(e.target);
+  });
   function initDocs() {
     DOCS.forEach(function (d) { fillDoc(d); });
     bindDocAutosave();
+    autoGrowAll();
   }
   /* Открыть нужный бланк (HTML-форму) из кнопки «Бланк» в занятии */
   window.openDocBlank = function (doc) {
@@ -4763,6 +5801,7 @@
       "<div style='font-size:.82rem;margin-top:.3rem'>" + lines.join("<br>") + "</div></div>";
   }
 
+  injectLessonDocs();
   renderApp();
   try { fillTutorSelect(); } catch (e) { }
   try { injectFillNow(); } catch (e) { }
@@ -4800,8 +5839,143 @@
     var sec = btn.closest('.tabpanel'); if (!sec) return;
     sec.querySelectorAll('.lesson').forEach(function (x) { x.classList.toggle('open', open); });
   };
-  document.querySelectorAll('#route-guide .chips .chip').forEach(function (c) {
+document.querySelectorAll('#route-guide .chips .chip').forEach(function (c) {
     c.addEventListener('click', function () { c.classList.toggle('on'); });
+  });
+
+  /* ===== Старт 3: первое занятие (ИОП → ИОМ → ИУП) ===== */
+  var ST3 = {
+    KEY: "start3_v1",
+    DONE: "start3_done",
+    cur: 0
+  };
+  function st3Fields() {
+    return ["st3_k0", "st3_goal", "st3_interest", "st3_strong", "st3_result", "st3_risk",
+      "st3_name", "st3_klass", "st3_int", "st3_proby", "st3_next",
+      "st3_sub", "st3_level", "st3_act", "st3_done", "st3_time",
+      "st3_ok1", "st3_ok2", "st3_ok3"];
+  }
+  function st3Save() {
+    try { var o = {}; st3Fields().forEach(function (id) { var e = document.getElementById(id); if (e) o[id] = e.value; }); localStorage.setItem(ST3.KEY, JSON.stringify(o)); } catch (e) {}
+  }
+  function st3Load() {
+    try { var o = JSON.parse(localStorage.getItem(ST3.KEY) || "null") || {}; st3Fields().forEach(function (id) { var e = document.getElementById(id); if (e && o[id] != null) e.value = o[id]; }); } catch (e) {}
+  }
+  function st3SyncCard() {
+    try {
+      var card = document.getElementById("start3-card");
+      var btn = document.getElementById("start3-open-btn");
+      if (!card || !btn) return;
+      if (localStorage.getItem(ST3.DONE)) {
+        var b = card.querySelector("b");
+        if (b) b.textContent = "Мои первые документы готовы ✓";
+        var span = card.querySelector("span");
+        if (span) span.textContent = "Поля перенесены в ИОП, ИОМ и ИУП. Можно смотреть и собирать в HTML-файл.";
+        btn.textContent = "Мои документы";
+      } else {
+        var b2 = card.querySelector("b");
+        if (b2) b2.textContent = "Первое занятие: «Старт 3»";
+        var span2 = card.querySelector("span");
+        if (span2) span2.textContent = "Пройди три шага и получи черновики ИОП, ИОМ и ИУП — сам, за 30–40 минут.";
+        btn.textContent = "Начать →";
+      }
+    } catch (e) {}
+  }
+  window.openStart3 = function () {
+    st3Load();
+    var box = document.getElementById("start3Modal");
+    if (!box) return;
+    try { if (localStorage.getItem(ST3.DONE)) ST3.cur = 4; } catch (e) {}
+    box.style.display = "flex";
+    st3Render();
+  };
+  window.closeStart3 = function () {
+    var box = document.getElementById("start3Modal");
+    if (box) box.style.display = "none";
+  };
+  function st3Active() { return document.querySelector("#start3Modal .st3panel.active") || document.getElementById("st3p0"); }
+  function st3Render() {
+    var panels = document.querySelectorAll("#start3Modal .st3panel");
+    panels.forEach(function (p, i) { p.classList.toggle("active", i === ST3.cur); p.style.display = (i === ST3.cur) ? "block" : "none"; });
+    var fill = document.getElementById("st3fill");
+    if (fill) fill.style.width = (ST3.cur / 3 * 100) + "%";
+    var lab = document.getElementById("st3lab");
+    var names = ["знакомство", "ИОП (цель)", "ИОМ (карта)", "ИУП (план)", "итог"];
+    if (lab) lab.textContent = "Шаг " + ST3.cur + " из 3 · " + (names[ST3.cur] || "итог");
+    st3Save();
+    if (ST3.cur === 4) st3Summary();
+  }
+  function st3V(id) { var e = document.getElementById(id); return e ? (e.value || "").trim() : ""; }
+  function st3Valid() {
+    var panel = document.querySelector("#start3Modal .st3panel[style*='block']") || Array.prototype.slice.call(document.querySelectorAll("#start3Modal .st3panel")).find(function (p) { return p.classList.contains("active"); });
+    if (!panel) panel = st3Active();
+    var req = panel ? panel.querySelector("input[type=text],select") : null;
+    if (req && !(req.value || "").trim()) { req.focus(); alert("Сначала заполни первое поле — тогда шаг откроется."); return false; }
+    var check = panel ? panel.querySelector("input[type=checkbox]") : null;
+    if (check && !check.checked) { alert("Отметь галочку «готово» — это подтверждение, что шаг выполнен."); return false; }
+    return true;
+  }
+  window.st3Go = function (next) {
+    if (next > ST3.cur && !st3Valid()) return;
+    ST3.cur = Math.max(0, Math.min(4, next));
+    st3Render();
+  };
+  window.st3Finish = function () {
+    if (!st3Valid()) return;
+    ST3.cur = 4;
+    st3Render();
+    try { localStorage.setItem(ST3.DONE, "1"); } catch (e) {}
+    try { if (window.applyStart3ToDocs) { window.applyStart3ToDocs(); localStorage.setItem("start3_imported", "1"); } } catch (e) {}
+    st3SyncCard();
+  };
+  function st3Summary() {
+    var map = { st3out_goal: st3V("st3_goal"), st3out_name: st3V("st3_name"), st3out_next: st3V("st3_next"), st3out_sub: st3V("st3_sub"), st3out_act: st3V("st3_act") };
+    Object.keys(map).forEach(function (id) { var e = document.getElementById(id); if (e) e.textContent = map[id] || "—"; });
+  }
+  window.st3OpenDocs = function () {
+    try { closeStart3(); } catch (e) {}
+    try { showView("docs"); } catch (e) {}
+    var tab = null;
+    document.querySelectorAll(".docs-tabs button").forEach(function (b) {
+      var oc = b.getAttribute("onclick") || "";
+      if (oc.indexOf("'diop'") > -1) tab = b;
+    });
+    try { showDoc("diop", tab); } catch (e) {}
+  };
+  window.st3Export = function () {
+    function esc(s) { return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+    function li(t, v, e) { return "<li><b>" + esc(t) + ":</b> " + (v ? esc(v) : "—") + "<br><span style='color:#6b7685;font-size:.85rem'>" + esc(e) + "</span></li>"; }
+    var date = new Date().toLocaleDateString("ru-RU");
+    var doc = "<!DOCTYPE html><html lang='ru'><head><meta charset='utf-8'><title>Мои первые три документа</title><style>body{font-family:system-ui,Arial,sans-serif;color:#25313e;line-height:1.5;max-width:760px;margin:0 auto;padding:18px}h1{color:#1f3552;font-size:1.3rem}h2{color:#1f3552;font-size:1.05rem;margin-top:1.4rem;border-top:1px solid #d9dfe7;padding-top:.6rem}ol{padding-left:1.2rem}li{margin:.35rem 0}.foot{color:#6b7685;font-size:.8rem;margin-top:1.6rem}</style></head><body>" +
+      "<h1>Мои первые три документа</h1><p>Имя: " + (esc(st3V("st3_name")) || "—") + " · Класс: " + (esc(st3V("st3_klass")) || "—") + "<br>Дата первого занятия: " + date + "</p>" +
+      "<h2>1. ИОП — образовательная программа</h2><ol>" +
+      li("1. Цель на 1–2 года", st3V("st3_goal"), "Куда я хочу прийти") +
+      li("2. Что мне интересно", st3V("st3_interest"), "Интересы — топливо маршрута") +
+      li("3. Что хорошо получается", st3V("st3_strong"), "Сильная сторона") +
+      li("4. Образ результата", st3V("st3_result"), "Как пойму, что достиг") +
+      li("5. Что может помешать", st3V("st3_risk"), "Помехи и ответы заранее") + "</ol>" +
+      "<h2>2. ИОМ — маршрут</h2><ol>" +
+      li("1. Имя", st3V("st3_name"), "Только имя") +
+      li("2. Класс", st3V("st3_klass"), "ОГЭ или ЕГЭ") +
+      li("3. Интересы", st3V("st3_int"), "2–3 направления") +
+      li("4. Что хочу попробовать", st3V("st3_proby"), "Пробы — побыть в профессии") +
+      li("5. Следующий шаг", st3V("st3_next"), "Самое маленькое действие") + "</ol>" +
+      "<h2>3. ИУП — учебный план</h2><ol>" +
+      li("1. Предметы", st3V("st3_sub"), "Ближе всего к цели") +
+      li("2. Уровень", st3V("st3_level"), "Базовый / углублённый") +
+      li("3. Действие на неделю", st3V("st3_act"), "Маленький шаг") +
+      li("4. Признак готовности", st3V("st3_done"), "Как пойму, что сделал") +
+      li("5. Время в неделю", st3V("st3_time"), "Честный объём") + "</ol>" +
+      "<p class='foot'>Черновик первого занятия · «Старт 3» · создано " + date + "</p></body></html>";
+    var blob = new Blob([doc], { type: "text/html;charset=utf-8" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "Старт 3 мои документы.html";
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 300);
+  };
+  document.addEventListener("input", function (e) {
+    if (e.target && e.target.id && e.target.id.indexOf("st3_") === 0) st3Save();
   });
 </script>
 </body>
