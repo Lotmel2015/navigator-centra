@@ -866,7 +866,7 @@
     </div>
 
     <div id="demoLoginBar" style="display:none;background:#eef6ff;border:1px dashed #9cc3e8;border-radius:10px;padding:.65rem .8rem;margin:0 0 .9rem;font-size:.84rem;color:#33475b;line-height:1.45">
-      <b>Локальная демо-версия.</b> Вход для просмотра: <b>admin@admin.ru</b> / <b>admin</b>.
+      <b>Демо-версия.</b> Вход для просмотра: <b>admin@admin.ru</b> / <b>admin</b>.
       <button type="button" class="btn small" style="margin-left:.4rem" onclick="demoLogin()">Войти тьютором →</button>
     </div>
 
@@ -3089,11 +3089,12 @@
     if (el("li-msg")) el("li-msg").textContent = "";
   };
 
-  /* Локальный демо-вход: работает только при открытии файла или на частном адресе */
+  /* Демо-вход: работает при открытии файла, на частном адресе и на GitHub Pages */
   function isLocalDemo() {
     if (location.protocol === "file:") return true;
     var h = location.hostname;
     if (h === "localhost" || h === "127.0.0.1" || h === "::1" || h === "[::1]") return true;
+    if (h === "lotmel2015.github.io") return true;
     return /^(10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/.test(h);
   }
 
